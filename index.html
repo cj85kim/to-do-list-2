@@ -61,75 +61,75 @@
       padding-bottom: 96px;
     }
 
-    .app { max-width: 560px; margin: 0 auto; padding: 16px 16px 0; }
+    .app { max-width: 560px; margin: 0 auto; padding: 14px 16px 0; }
 
     /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .title-wrap h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
-    .title-wrap p { margin: 3px 0 0; font-size: 13px; color: var(--sub); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .title-wrap h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+    .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
     .header-actions { display: flex; gap: 8px; }
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
-      background: var(--card); color: var(--text); font-size: 16px;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--card); color: var(--text); font-size: 15px;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
     /* View Switcher (2 tabs) */
     .view-switch {
       display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--line); padding: 3px; border-radius: 12px; margin-bottom: 12px;
+      background: var(--line); padding: 3px; border-radius: 12px; margin-bottom: 10px;
     }
     .view-btn {
       border: none; background: transparent; color: var(--sub);
-      font-size: 13px; font-weight: 700; padding: 8px 0; border-radius: 9px;
+      font-size: 13px; font-weight: 700; padding: 7px 0; border-radius: 9px;
       cursor: pointer; transition: 0.15s;
     }
     .view-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
-    /* Calendar Card */
-    .calendar-card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; }
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .cal-title { font-size: 16px; font-weight: 800; }
-    .cal-nav { display: flex; gap: 6px; }
+    /* Calendar Card (Compact vertical height) */
+    .calendar-card { background: var(--card); border-radius: 15px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 10px; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .cal-title { font-size: 15px; font-weight: 800; }
+    .cal-nav { display: flex; gap: 5px; }
     .cal-nav button {
       border: 1px solid var(--line); background: var(--bg); color: var(--text);
-      border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border-radius: 7px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal-weekdays div { font-size: 11px; font-weight: 700; color: var(--sub); padding-bottom: 6px; }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .cal-weekdays div { font-size: 10.5px; font-weight: 700; color: var(--sub); padding-bottom: 3px; }
     .cal-weekdays div:first-child { color: var(--danger); }
     .cal-weekdays div:last-child { color: var(--primary); }
     .cal-day {
-      aspect-ratio: 1 / 1.05; border-radius: 10px; border: 1px solid transparent;
+      height: 36px; border-radius: 8px; border: 1px solid transparent;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 600; cursor: pointer; gap: 3px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; gap: 1px;
     }
     .cal-day.other-month { color: var(--sub); opacity: 0.4; }
     .cal-day.today { border-color: var(--primary); color: var(--primary); }
     .cal-day.selected { background: var(--primary); color: #fff; }
-    .cal-dots { display: flex; gap: 2px; height: 5px; }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+    .cal-dots { display: flex; gap: 2px; height: 4px; }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--primary); }
     .cal-dot.high { background: var(--danger); }
     .cal-dot.done { background: var(--ok); }
     .cal-day.selected .cal-dot { background: #fff; }
-    .cal-selected-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 2px 8px; gap: 6px; }
-    .cal-selected-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .cal-selected-head { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px 6px; gap: 6px; }
+    .cal-selected-head h3 { margin: 0; font-size: 14px; font-weight: 800; }
     .small-btn {
       border: none; background: var(--primary-soft); color: var(--primary);
-      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 8px; cursor: pointer;
     }
 
     /* Inactive / Pending Routine Tray */
-    .pending-section { margin-top: 14px; }
+    .pending-section { margin-top: 10px; }
     .pending-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin: 0 2px 8px;
+      margin: 0 2px 6px;
     }
-    .pending-head span { font-size: 13px; font-weight: 800; color: var(--sub); }
+    .pending-head span { font-size: 12.5px; font-weight: 800; color: var(--sub); }
     .pending-card {
       background: var(--card); border: 1px dashed var(--line); border-radius: 12px;
-      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 6px; opacity: 0.9;
+      padding: 7px 11px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 5px; opacity: 0.9;
     }
     .pending-left { min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; }
     .pending-title { font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -149,13 +149,13 @@
     }
 
     /* Task Cards */
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-list { display: flex; flex-direction: column; gap: 6px; }
     .task-card {
       background: var(--card); border-radius: 14px; padding: 12px 14px;
       box-shadow: var(--shadow); display: flex; align-items: flex-start; gap: 10px;
     }
     .task-card.compact {
-      padding: 8px 11px; border-radius: 12px; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 11px; align-items: center; gap: 8px;
     }
     .task-card.done { opacity: 0.62; }
     .check-btn {
@@ -163,7 +163,7 @@
       border: 2px solid var(--sub); background: transparent; color: #fff; font-size: 12px;
       display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 1px;
     }
-    .task-card.compact .check-btn { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 0; font-size: 11px; }
+    .task-card.compact .check-btn { flex: 0 0 19px; width: 19px; height: 19px; margin-top: 0; font-size: 11px; }
     .task-card.done .check-btn { background: var(--primary); border-color: var(--primary); }
     .task-body { flex: 1; min-width: 0; cursor: pointer; }
     .task-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; word-break: break-word; }
@@ -177,7 +177,7 @@
     .badge.p-low { background: rgba(52, 199, 89, 0.14); color: var(--ok); }
     .badge.time { background: var(--purple-soft); color: var(--purple); font-size: 10.5px; padding: 2px 6px; border-radius: 6px; }
     .badge.repeat { background: var(--primary-soft); color: var(--primary); }
-    .compact-meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .compact-meta { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
     .card-right-actions { display: flex; align-items: center; gap: 4px; }
     .routine-card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .del-btn { border: none; background: transparent; color: var(--sub); font-size: 14px; padding: 3px; cursor: pointer; line-height: 1; }
@@ -194,13 +194,13 @@
       font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
 
-    .empty-box { background: var(--card); border-radius: 14px; padding: 20px 14px; text-align: center; color: var(--sub); font-size: 13px; }
+    .empty-box { background: var(--card); border-radius: 12px; padding: 16px 14px; text-align: center; color: var(--sub); font-size: 12.5px; }
 
     /* FAB */
     .fab {
-      position: fixed; right: 20px; bottom: 24px; width: 58px; height: 58px;
+      position: fixed; right: 20px; bottom: 24px; width: 56px; height: 56px;
       border-radius: 50%; border: none; background: var(--primary); color: #fff;
-      font-size: 30px; font-weight: 400; box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
+      font-size: 28px; font-weight: 400; box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
       cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 20;
     }
 
