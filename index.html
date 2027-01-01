@@ -1,0 +1,1054 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 모바일 뷰포트 및 안전 영역(노치/홈 인디케이터) 대응 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  
+  <!-- PWA / 홈 화면 추가용 메타 태그 -->
+  <title>나의 할 일</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나의 할 일" />
+  <meta name="theme-color" content="#F2F2F7" id="theme-color-meta" />
+  
+  <!-- 인라인 SVG 아이콘 (홈 화면 / 파비콘용) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23007AFF'/%3E%3Cpath d='M28 52 L43 67 L72 34' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23007AFF'/%3E%3Cpath d='M28 52 L43 67 L72 34' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Pretendard"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            ios: {
+              bg: '#F2F2F7',
+              card: '#FFFFFF',
+              darkBg: '#000000',
+              darkCard: '#1C1C1E',
+              blue: '#007AFF',
+              red: '#FF3B30',
+              orange: '#FF9500',
+              green: '#34C759',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 터치 하이라이트 제거 및 부드러운 스크롤 */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      overscroll-behavior-y: none;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
+    }
+    /* 커스텀 스크롤바 숨김 (필터 칩 등) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 바텀 시트 애니메이션 */
+    .sheet-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  </style>
+</head>
+<body class="bg-ios-bg dark:bg-ios-darkBg text-gray-900 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
+
+  <!-- 앱 전체 컨테이너 (모바일 폭 최적화 및 데스크톱 중앙 정렬) -->
+  <div class="max-w-lg mx-auto px-4 pt-5">
+
+    <!-- 헤더 영역 -->
+    <header class="flex items-center justify-between mb-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">나의 할 일</h1>
+        <p id="today-date" class="text-xs font-medium text-gray-500 dark:text-gray-400 mt-0.5"></p>
+      </div>
+      <!-- 우측 유틸리티 버튼: 다크모드 / 데이터 백업 메뉴 -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle-btn" type="button" aria-label="테마 전환"
+          class="w-10 h-10 rounded-full bg-white dark:bg-ios-darkCard shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 active:scale-95 transition">
+          <!-- 태양/달 아이콘 JS에서 교체 -->
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="backup-modal-btn" type="button" aria-label="백업 및 복원"
+          class="w-10 h-10 rounded-full bg-white dark:bg-ios-darkCard shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 요약 카드 (진행률 바) -->
+    <section class="bg-white dark:bg-ios-darkCard rounded-2xl p-4 shadow-sm mb-4">
+      <div class="flex items-end justify-between mb-2">
+        <div>
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">완료 진행률</span>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <span id="stat-percent" class="text-2xl font-bold text-ios-blue">0%</span>
+            <span id="stat-counts" class="text-xs text-gray-500 dark:text-gray-400">0 / 0 완료</span>
+          </div>
+        </div>
+        <div id="urgent-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400">
+          임박/지남 <span id="urgent-count">0</span>
+        </div>
+      </div>
+      <div class="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-ios-blue rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- 실시간 검색창 -->
+    <section class="relative mb-3">
+      <svg class="w-4 h-4 text-gray-400 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+      </svg>
+      <input id="search-input" type="search" placeholder="제목, 메모, 태그 검색..."
+        class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white dark:bg-ios-darkCard text-sm shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-ios-blue/40 transition" />
+      <button id="search-clear-btn" type="button" aria-label="검색어 지우기"
+        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-300 flex items-center justify-center active:scale-90 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 가로 스크롤 태그 필터 칩 바 -->
+    <section id="tag-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2" aria-label="태그 필터"></section>
+
+    <!-- 필터 & 정렬 바 -->
+    <section class="flex items-center justify-between gap-2 mb-4">
+      <!-- 세그먼트 필터 (전체 / 진행 중 / 완료됨) -->
+      <div class="inline-flex bg-gray-200/80 dark:bg-gray-800/90 p-1 rounded-xl" role="tablist">
+        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-white dark:bg-ios-darkCard shadow-sm text-gray-900 dark:text-white">전체</button>
+        <button type="button" data-filter="active" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 dark:text-gray-400">진행 중</button>
+        <button type="button" data-filter="completed" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 dark:text-gray-400">완료됨</button>
+      </div>
+
+      <!-- 정렬 선택 -->
+      <div class="relative">
+        <select id="sort-select" aria-label="정렬 기준"
+          class="appearance-none bg-white dark:bg-ios-darkCard text-xs font-semibold text-gray-700 dark:text-gray-200 pl-3 pr-7 py-2 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-ios-blue/40">
+          <option value="due">마감일순</option>
+          <option value="priority">우선순위순</option>
+          <option value="newest">최신등록순</option>
+        </select>
+        <svg class="w-3.5 h-3.5 text-gray-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 할 일 목록 컨테이너 -->
+    <main id="todo-list" class="space-y-3" aria-live="polite"></main>
+
+    <!-- 빈 상태 표시 -->
+    <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-white dark:bg-ios-darkCard shadow-sm flex items-center justify-center mb-4 text-ios-blue">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+      </div>
+      <p id="empty-title" class="text-base font-semibold text-gray-800 dark:text-gray-200">등록된 할 일이 없습니다</p>
+      <p id="empty-desc" class="text-xs text-gray-500 dark:text-gray-400 mt-1">오른쪽 아래 + 버튼을 눌러 새 할 일을 추가해 보세요.</p>
+      <button id="btn-reset-filters" type="button"
+        class="hidden mt-4 px-4 py-2 rounded-xl bg-ios-blue/10 text-ios-blue text-xs font-semibold active:scale-95 transition">
+        필터 초기화
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 우측 하단 고정 플로팅 추가 버튼 (FAB) -->
+  <button id="fab-add" type="button" aria-label="새 할 일 추가"
+    style="bottom: calc(env(safe-area-inset-bottom) + 24px);"
+    class="fixed right-5 sm:right-[calc(50%-240px)] z-30 w-14 h-14 rounded-full bg-ios-blue hover:bg-blue-600 text-white shadow-lg shadow-blue-500/30 flex items-center justify-center active:scale-90 transition">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+    </svg>
+  </button>
+
+  <!-- 할 일 추가/수정 바텀 시트 모달 -->
+  <div id="todo-modal" class="fixed inset-0 z-50 hidden">
+    <!-- 배경 딤 처리 -->
+    <div id="todo-modal-backdrop" class="sheet-backdrop absolute inset-0 bg-black/40 opacity-0 backdrop-blur-[2px]"></div>
+    
+    <!-- 시트 패널 -->
+    <div id="todo-modal-panel"
+      style="padding-bottom: calc(env(safe-area-inset-bottom) + 20px);"
+      class="sheet-panel absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white dark:bg-ios-darkCard rounded-t-3xl p-5 shadow-2xl translate-y-full">
+      
+      <!-- 상단 핸들 바 -->
+      <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-4"></div>
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="text-lg font-bold">새 할 일</h2>
+        <button id="todo-modal-close" type="button" class="text-sm font-medium text-gray-500 dark:text-gray-400 px-2 py-1">취소</button>
+      </div>
+
+      <form id="todo-form" class="space-y-4">
+        <!-- 제목 -->
+        <div>
+          <label for="input-title" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">제목 *</label>
+          <input id="input-title" type="text" required maxlength="80" placeholder="예: 장보기, 병원 예약하기"
+            class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-sm focus:outline-none focus:ring-2 focus:ring-ios-blue" />
+        </div>
+
+        <!-- 우선순위 선택 -->
+        <div>
+          <span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">우선순위</span>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="priority" value="high" class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 peer-checked:bg-red-500 peer-checked:text-white transition">
+                높음
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="priority" value="medium" checked class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 peer-checked:bg-orange-500 peer-checked:text-white transition">
+                중간
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="priority" value="low" class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-xl text-xs font-semibold bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 peer-checked:bg-green-500 peer-checked:text-white transition">
+                낮음
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 마감일 -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="input-due" class="text-xs font-semibold text-gray-500 dark:text-gray-400">마감일 (선택)</label>
+            <button id="btn-set-today" type="button" class="text-xs font-medium text-ios-blue">오늘로 설정</button>
+          </div>
+          <input id="input-due" type="date"
+            class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-sm focus:outline-none focus:ring-2 focus:ring-ios-blue" />
+        </div>
+
+        <!-- 태그 선택 및 직접 입력 -->
+        <div>
+          <label for="input-tag-custom" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">태그 (선택 / 다중 가능)</label>
+          <div id="modal-preset-tags" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <div class="flex gap-2">
+            <input id="input-tag-custom" type="text" maxlength="16" placeholder="직접 입력 후 추가 (예: 공부)"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-xs focus:outline-none focus:ring-2 focus:ring-ios-blue" />
+            <button id="btn-add-tag" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-xs font-semibold active:scale-95 transition">
+              추가
+            </button>
+          </div>
+          <div id="modal-selected-tags" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <!-- 메모 -->
+        <div>
+          <label for="input-notes" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">메모 (선택)</label>
+          <textarea id="input-notes" rows="2" maxlength="300" placeholder="세부 내용을 입력하세요..."
+            class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-ios-blue"></textarea>
+        </div>
+
+        <!-- 저장 버튼 -->
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl bg-ios-blue hover:bg-blue-600 text-white font-semibold text-sm shadow-md active:scale-[0.98] transition">
+          저장하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 백업 / 복원 모달 -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden">
+    <div id="backup-modal-backdrop" class="sheet-backdrop absolute inset-0 bg-black/40 opacity-0 backdrop-blur-[2px]"></div>
+    <div id="backup-modal-panel"
+      style="padding-bottom: calc(env(safe-area-inset-bottom) + 20px);"
+      class="sheet-panel absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-white dark:bg-ios-darkCard rounded-t-3xl p-5 shadow-2xl translate-y-full">
+      <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold">데이터 백업 및 복원</h2>
+        <button id="backup-modal-close" type="button" class="text-sm font-medium text-gray-500 dark:text-gray-400 px-2 py-1">닫기</button>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+        모든 할 일은 현재 기기의 브라우저에 자동 저장됩니다. 기기 변경이나 캐시 삭제에 대비해 JSON 파일로 백업해 두세요.
+      </p>
+      <div class="space-y-3">
+        <button id="btn-export" type="button"
+          class="w-full py-3.5 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          JSON 파일로 내보내기 (백업)
+        </button>
+
+        <label class="w-full py-3.5 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          JSON 파일 가져오기 (복원)
+          <input id="input-import" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+
+        <button id="btn-clear-completed" type="button"
+          class="w-full py-3 rounded-2xl text-red-500 font-semibold text-xs hover:bg-red-50 dark:hover:bg-red-900/20 transition">
+          완료된 할 일 모두 삭제
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 메시지 -->
+  <div id="toast"
+    style="top: calc(env(safe-area-inset-top) + 16px);"
+    class="fixed left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-gray-900/90 dark:bg-white/95 text-white dark:text-gray-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-200 -translate-y-2">
+    메시지
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 상수 및 상태 관리
+      // ==========================================
+      const STORAGE_KEY = 'mobile_todo_app_v1';
+      const THEME_KEY = 'mobile_todo_theme_v1';
+
+      const PRIORITY_WEIGHT = { high: 3, medium: 2, low: 1 };
+      const PRIORITY_LABEL = { high: '높음', medium: '중간', low: '낮음' };
+      const PRIORITY_BADGE_CLASS = {
+        high: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400',
+        medium: 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400',
+        low: 'bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400'
+      };
+      const PRESET_TAGS = ['업무', '개인', '쇼핑', '운동', '공부'];
+
+      let todos = [];
+      let currentFilter = 'all'; // 'all' | 'active' | 'completed'
+      let currentTag = 'all';    // 'all' | tag string
+      let searchQuery = '';
+      let currentSort = 'due';   // 'due' | 'priority' | 'newest'
+      let editingId = null;
+      let modalTags = [];
+
+      // DOM 요소 캐싱
+      const elTodayDate = document.getElementById('today-date');
+      const elList = document.getElementById('todo-list');
+      const elEmpty = document.getElementById('empty-state');
+      const elEmptyTitle = document.getElementById('empty-title');
+      const elEmptyDesc = document.getElementById('empty-desc');
+      const elBtnResetFilters = document.getElementById('btn-reset-filters');
+      const elStatPercent = document.getElementById('stat-percent');
+      const elStatCounts = document.getElementById('stat-counts');
+      const elProgressBar = document.getElementById('progress-bar');
+      const elUrgentBadge = document.getElementById('urgent-badge');
+      const elUrgentCount = document.getElementById('urgent-count');
+      const elSearchInput = document.getElementById('search-input');
+      const elSearchClearBtn = document.getElementById('search-clear-btn');
+      const elTagFilterBar = document.getElementById('tag-filter-bar');
+      const elSortSelect = document.getElementById('sort-select');
+      const elFilterBtns = document.querySelectorAll('.filter-btn');
+      const elToast = document.getElementById('toast');
+
+      // 모달 요소
+      const elTodoModal = document.getElementById('todo-modal');
+      const elTodoBackdrop = document.getElementById('todo-modal-backdrop');
+      const elTodoPanel = document.getElementById('todo-modal-panel');
+      const elTodoForm = document.getElementById('todo-form');
+      const elModalTitle = document.getElementById('modal-title');
+      const elInputTitle = document.getElementById('input-title');
+      const elInputDue = document.getElementById('input-due');
+      const elInputNotes = document.getElementById('input-notes');
+      const elModalPresetTags = document.getElementById('modal-preset-tags');
+      const elInputTagCustom = document.getElementById('input-tag-custom');
+      const elBtnAddTag = document.getElementById('btn-add-tag');
+      const elModalSelectedTags = document.getElementById('modal-selected-tags');
+
+      const elBackupModal = document.getElementById('backup-modal');
+      const elBackupBackdrop = document.getElementById('backup-modal-backdrop');
+      const elBackupPanel = document.getElementById('backup-modal-panel');
+
+      // ==========================================
+      // 유틸리티 함수
+      // ==========================================
+      function getTodayString() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatKoreanToday() {
+        const d = new Date();
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+      }
+
+      function getDiffDays(dueDateStr) {
+        if (!dueDateStr) return null;
+        const today = new Date(getTodayString() + 'T00:00:00');
+        const due = new Date(dueDateStr + 'T00:00:00');
+        return Math.round((due - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+        elToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+          elToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2000);
+      }
+
+      function generateId() {
+        return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      // ==========================================
+      // 로컬 스토리지 저장 / 불러오기
+      // ==========================================
+      function saveTodos() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+        } catch (e) {
+          showToast('저장에 실패했습니다. 저장 공간을 확인하세요.');
+        }
+      }
+
+      function loadTodos() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              todos = parsed.map(item => ({
+                ...item,
+                tags: Array.isArray(item.tags) ? item.tags : []
+              }));
+              return;
+            }
+          }
+        } catch (e) {
+          console.error('데이터 로드 실패:', e);
+        }
+        // 처음 접속 시 예시 데이터 2개 제공
+        todos = [
+          {
+            id: generateId(),
+            title: '홈 화면에 추가해서 앱처럼 써보기',
+            priority: 'high',
+            dueDate: getTodayString(),
+            tags: ['개인'],
+            notes: 'Safari(공유) 또는 Chrome(메뉴)에서 "홈 화면에 추가"를 눌러보세요.',
+            completed: false,
+            createdAt: Date.now()
+          },
+          {
+            id: generateId(),
+            title: '우측 아래 + 버튼으로 새 할 일 등록',
+            priority: 'medium',
+            dueDate: '',
+            tags: ['업무', '쇼핑'],
+            notes: '우선순위와 마감일, 태그를 지정하면 자동으로 정렬됩니다.',
+            completed: false,
+            createdAt: Date.now() - 1000
+          }
+        ];
+        saveTodos();
+      }
+
+      // ==========================================
+      // 태그 헬퍼 및 모달 태그 UI
+      // ==========================================
+      function normalizeTag(raw) {
+        return String(raw || '').trim().replace(/^#+/, '').slice(0, 16);
+      }
+
+      function getAllTags() {
+        const set = new Set();
+        todos.forEach(t => {
+          (t.tags || []).forEach(tag => {
+            if (tag) set.add(tag);
+          });
+        });
+        return Array.from(set);
+      }
+
+      function renderModalTags() {
+        // 프리셋 칩
+        elModalPresetTags.innerHTML = PRESET_TAGS.map(tag => {
+          const selected = modalTags.includes(tag);
+          return `<button type="button" data-preset-tag="${escapeHtml(tag)}"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+              selected
+                ? 'bg-ios-blue text-white'
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
+            }">#${escapeHtml(tag)}</button>`;
+        }).join('');
+
+        // 선택된 전체 태그 (프리셋 + 직접 입력)
+        if (modalTags.length === 0) {
+          elModalSelectedTags.innerHTML = '';
+          return;
+        }
+        elModalSelectedTags.innerHTML = modalTags.map(tag => `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-ios-blue dark:bg-blue-900/30 dark:text-blue-300">
+            #${escapeHtml(tag)}
+            <button type="button" data-remove-tag="${escapeHtml(tag)}" aria-label="${escapeHtml(tag)} 제거" class="hover:text-red-500">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </span>
+        `).join('');
+      }
+
+      function addCustomTagFromInput() {
+        const tag = normalizeTag(elInputTagCustom.value);
+        if (!tag) return;
+        if (!modalTags.includes(tag)) {
+          modalTags.push(tag);
+          renderModalTags();
+        }
+        elInputTagCustom.value = '';
+      }
+
+      function renderTagFilterBar() {
+        const allTags = getAllTags();
+        if (currentTag !== 'all' && !allTags.includes(currentTag)) {
+          currentTag = 'all';
+        }
+        const chips = ['all', ...allTags];
+        elTagFilterBar.innerHTML = chips.map(tag => {
+          const isActive = currentTag === tag;
+          const label = tag === 'all' ? '전체 태그' : `#${escapeHtml(tag)}`;
+          return `<button type="button" data-filter-tag="${escapeHtml(tag)}"
+            class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+              isActive
+                ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-sm'
+                : 'bg-white dark:bg-ios-darkCard text-gray-600 dark:text-gray-300 shadow-sm'
+            }">${label}</button>`;
+        }).join('');
+      }
+
+      // ==========================================
+      // 다크 모드 관리
+      // ==========================================
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+        document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+        document.getElementById('theme-color-meta').setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const next = isDark ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      // ==========================================
+      // 모달 열기 / 닫기 애니메이션
+      // ==========================================
+      function openSheet(modal, backdrop, panel) {
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-y-full');
+        });
+      }
+
+      function closeSheet(modal, backdrop, panel) {
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-y-full');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 260);
+      }
+
+      function openTodoModal(todo = null) {
+        if (todo) {
+          editingId = todo.id;
+          elModalTitle.textContent = '할 일 수정';
+          elInputTitle.value = todo.title;
+          elInputDue.value = todo.dueDate || '';
+          elInputNotes.value = todo.notes || '';
+          modalTags = Array.isArray(todo.tags) ? [...todo.tags] : [];
+          const radio = elTodoForm.querySelector(`input[name="priority"][value="${todo.priority}"]`);
+          if (radio) radio.checked = true;
+        } else {
+          editingId = null;
+          elModalTitle.textContent = '새 할 일';
+          elTodoForm.reset();
+          modalTags = [];
+          elTodoForm.querySelector('input[name="priority"][value="medium"]').checked = true;
+        }
+        elInputTagCustom.value = '';
+        renderModalTags();
+        openSheet(elTodoModal, elTodoBackdrop, elTodoPanel);
+        setTimeout(() => elInputTitle.focus(), 250);
+      }
+
+      function closeTodoModal() {
+        closeSheet(elTodoModal, elTodoBackdrop, elTodoPanel);
+      }
+
+      // ==========================================
+      // 렌더링
+      // ==========================================
+      function render() {
+        renderTagFilterBar();
+
+        // 1. 통계 계산 (전체 기준)
+        const total = todos.length;
+        const completedCount = todos.filter(t => t.completed).length;
+        const percent = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+        const urgentCount = todos.filter(t => {
+          if (t.completed || !t.dueDate) return false;
+          const diff = getDiffDays(t.dueDate);
+          return diff !== null && diff <= 1; // 내일/오늘/지남
+        }).length;
+
+        elStatPercent.textContent = `${percent}%`;
+        elStatCounts.textContent = `${completedCount} / ${total} 완료`;
+        elProgressBar.style.width = `${percent}%`;
+        if (urgentCount > 0) {
+          elUrgentBadge.classList.remove('hidden');
+          elUrgentCount.textContent = urgentCount;
+        } else {
+          elUrgentBadge.classList.add('hidden');
+        }
+
+        // 2. 상태 + 태그 + 검색어 복합 필터 적용
+        const q = searchQuery.trim().toLowerCase();
+        let filtered = todos.filter(t => {
+          if (currentFilter === 'active' && t.completed) return false;
+          if (currentFilter === 'completed' && !t.completed) return false;
+          if (currentTag !== 'all' && !(t.tags || []).includes(currentTag)) return false;
+          if (q) {
+            const hayTitle = (t.title || '').toLowerCase();
+            const hayNotes = (t.notes || '').toLowerCase();
+            const hayTags = (t.tags || []).join(' ').toLowerCase();
+            if (!hayTitle.includes(q) && !hayNotes.includes(q) && !hayTags.includes(q)) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        // 3. 정렬 적용 (미완료 항목을 항상 상단에 배치)
+        filtered.sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+
+          if (currentSort === 'due') {
+            if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+            if (a.dueDate) return -1;
+            if (b.dueDate) return 1;
+            return PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
+          }
+          if (currentSort === 'priority') {
+            const pDiff = PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
+            if (pDiff !== 0) return pDiff;
+            if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+            if (a.dueDate) return -1;
+            if (b.dueDate) return 1;
+          }
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        // 4. 목록 그리기
+        if (filtered.length === 0) {
+          elList.innerHTML = '';
+          elEmpty.classList.remove('hidden');
+          elEmpty.classList.add('flex');
+          const hasActiveFilter = Boolean(q) || currentTag !== 'all' || currentFilter !== 'all';
+          if (hasActiveFilter && todos.length > 0) {
+            elEmptyTitle.textContent = '조건에 맞는 할 일이 없습니다';
+            elEmptyDesc.textContent = '검색어나 필터를 변경하거나 초기화해 보세요.';
+            elBtnResetFilters.classList.remove('hidden');
+          } else {
+            elEmptyTitle.textContent = '등록된 할 일이 없습니다';
+            elEmptyDesc.textContent = '오른쪽 아래 + 버튼을 눌러 새 할 일을 추가해 보세요.';
+            elBtnResetFilters.classList.add('hidden');
+          }
+          return;
+        }
+
+        elEmpty.classList.add('hidden');
+        elEmpty.classList.remove('flex');
+
+        elList.innerHTML = filtered.map(todo => {
+          const diff = getDiffDays(todo.dueDate);
+          let dueBadgeHtml = '';
+
+          if (todo.dueDate) {
+            let badgeStyle = 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300';
+            let badgeText = todo.dueDate.slice(5).replace('-', '/'); // MM/DD
+
+            if (!todo.completed) {
+              if (diff < 0) {
+                badgeStyle = 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400 font-bold';
+                badgeText = `지남 (${Math.abs(diff)}일)`;
+              } else if (diff === 0) {
+                badgeStyle = 'bg-red-500 text-white font-bold';
+                badgeText = '오늘 마감';
+              } else if (diff === 1) {
+                badgeStyle = 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400 font-bold';
+                badgeText = '내일 마감';
+              } else if (diff <= 3) {
+                badgeStyle = 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400';
+                badgeText = `D-${diff}`;
+              }
+            }
+            dueBadgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] ${badgeStyle}">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              ${badgeText}
+            </span>`;
+          }
+
+          const tagsHtml = (todo.tags || []).map(tag =>
+            `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300">#${escapeHtml(tag)}</span>`
+          ).join('');
+
+          return `
+            <article data-id="${todo.id}"
+              class="bg-white dark:bg-ios-darkCard rounded-2xl p-4 shadow-sm flex items-start gap-3 transition-opacity ${todo.completed ? 'opacity-60' : ''}">
+              <!-- 체크박스 버튼 -->
+              <button type="button" data-action="toggle" aria-label="완료 상태 토글"
+                class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${
+                  todo.completed
+                    ? 'bg-ios-blue border-ios-blue text-white'
+                    : 'border-gray-300 dark:border-gray-600 hover:border-ios-blue'
+                }">
+                ${todo.completed ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+
+              <!-- 내용 영역 (클릭 시 수정) -->
+              <div data-action="edit" class="flex-1 min-w-0 cursor-pointer">
+                <h3 class="text-[15px] font-semibold leading-snug break-words ${todo.completed ? 'line-through text-gray-400 dark:text-gray-500' : ''}">
+                  ${escapeHtml(todo.title)}
+                </h3>
+                ${todo.notes ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-1 break-words line-clamp-2">${escapeHtml(todo.notes)}</p>` : ''}
+                <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${PRIORITY_BADGE_CLASS[todo.priority] || PRIORITY_BADGE_CLASS.medium}">
+                    ${PRIORITY_LABEL[todo.priority] || '중간'}
+                  </span>
+                  ${dueBadgeHtml}
+                  ${tagsHtml}
+                </div>
+              </div>
+
+              <!-- 삭제 버튼 -->
+              <button type="button" data-action="delete" aria-label="삭제"
+                class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 active:scale-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ==========================================
+      // 이벤트 바인딩
+      // ==========================================
+      // FAB 및 모달
+      document.getElementById('fab-add').addEventListener('click', () => openTodoModal());
+      document.getElementById('todo-modal-close').addEventListener('click', closeTodoModal);
+      elTodoBackdrop.addEventListener('click', closeTodoModal);
+      document.getElementById('btn-set-today').addEventListener('click', () => {
+        elInputDue.value = getTodayString();
+      });
+
+      // 할 일 저장 (추가 / 수정)
+      elTodoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = elInputTitle.value.trim();
+        if (!title) return;
+
+        // 입력창에 미추가 텍스트가 남아 있으면 함께 반영
+        const pendingTag = normalizeTag(elInputTagCustom.value);
+        if (pendingTag && !modalTags.includes(pendingTag)) {
+          modalTags.push(pendingTag);
+        }
+
+        const priority = elTodoForm.querySelector('input[name="priority"]:checked').value;
+        const dueDate = elInputDue.value;
+        const notes = elInputNotes.value.trim();
+
+        if (editingId) {
+          const target = todos.find(t => t.id === editingId);
+          if (target) {
+            target.title = title;
+            target.priority = priority;
+            target.dueDate = dueDate;
+            target.tags = [...modalTags];
+            target.notes = notes;
+            showToast('할 일이 수정되었습니다.');
+          }
+        } else {
+          todos.unshift({
+            id: generateId(),
+            title,
+            priority,
+            dueDate,
+            tags: [...modalTags],
+            notes,
+            completed: false,
+            createdAt: Date.now()
+          });
+          showToast('새 할 일이 추가되었습니다.');
+        }
+
+        saveTodos();
+        render();
+        closeTodoModal();
+      });
+
+      // 모달 내 태그 프리셋 클릭 / 직접 추가 / 제거
+      elModalPresetTags.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset-tag]');
+        if (!btn) return;
+        const tag = btn.getAttribute('data-preset-tag');
+        if (modalTags.includes(tag)) {
+          modalTags = modalTags.filter(t => t !== tag);
+        } else {
+          modalTags.push(tag);
+        }
+        renderModalTags();
+      });
+
+      elBtnAddTag.addEventListener('click', addCustomTagFromInput);
+      elInputTagCustom.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCustomTagFromInput();
+        }
+      });
+
+      elModalSelectedTags.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-tag]');
+        if (!btn) return;
+        const tag = btn.getAttribute('data-remove-tag');
+        modalTags = modalTags.filter(t => t !== tag);
+        renderModalTags();
+      });
+
+      // 실시간 검색 및 지우기
+      elSearchInput.addEventListener('input', () => {
+        searchQuery = elSearchInput.value;
+        elSearchClearBtn.classList.toggle('hidden', !searchQuery);
+        render();
+      });
+
+      elSearchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        elSearchInput.value = '';
+        elSearchClearBtn.classList.add('hidden');
+        elSearchInput.focus();
+        render();
+      });
+
+      // 상단 태그 필터 칩 클릭
+      elTagFilterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter-tag]');
+        if (!btn) return;
+        currentTag = btn.getAttribute('data-filter-tag');
+        render();
+      });
+
+      // 빈 상태 필터 초기화
+      elBtnResetFilters.addEventListener('click', () => {
+        searchQuery = '';
+        elSearchInput.value = '';
+        elSearchClearBtn.classList.add('hidden');
+        currentTag = 'all';
+        currentFilter = 'all';
+        elFilterBtns.forEach(b => {
+          const active = b.getAttribute('data-filter') === 'all';
+          b.className = active
+            ? 'filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-white dark:bg-ios-darkCard shadow-sm text-gray-900 dark:text-white'
+            : 'filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 dark:text-gray-400';
+        });
+        render();
+      });
+
+      // 목록 이벤트 위임 (완료 토글, 수정, 삭제)
+      elList.addEventListener('click', (e) => {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const card = actionEl.closest('article[data-id]');
+        if (!card) return;
+
+        const id = card.getAttribute('data-id');
+        const action = actionEl.getAttribute('data-action');
+        const target = todos.find(t => t.id === id);
+        if (!target) return;
+
+        if (action === 'toggle') {
+          target.completed = !target.completed;
+          saveTodos();
+          render();
+        } else if (action === 'edit') {
+          openTodoModal(target);
+        } else if (action === 'delete') {
+          todos = todos.filter(t => t.id !== id);
+          saveTodos();
+          render();
+          showToast('삭제되었습니다.');
+        }
+      });
+
+      // 필터 탭
+      elFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          elFilterBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-white dark:bg-ios-darkCard shadow-sm text-gray-900 dark:text-white'
+              : 'filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 dark:text-gray-400';
+          });
+          render();
+        });
+      });
+
+      // 정렬 선택
+      elSortSelect.addEventListener('change', () => {
+        currentSort = elSortSelect.value;
+        render();
+      });
+
+      // 백업 모달
+      document.getElementById('backup-modal-btn').addEventListener('click', () => openSheet(elBackupModal, elBackupBackdrop, elBackupPanel));
+      document.getElementById('backup-modal-close').addEventListener('click', () => closeSheet(elBackupModal, elBackupBackdrop, elBackupPanel));
+      elBackupBackdrop.addEventListener('click', () => closeSheet(elBackupModal, elBackupBackdrop, elBackupPanel));
+
+      // JSON 내보내기
+      document.getElementById('btn-export').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(todos, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `todo-backup-${getTodayString()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('백업 파일이 다운로드되었습니다.');
+        } catch (err) {
+          showToast('내보내기 중 오류가 발생했습니다.');
+        }
+      });
+
+      // JSON 가져오기
+      document.getElementById('input-import').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!Array.isArray(imported)) throw new Error('Invalid format');
+            todos = imported.map(item => ({
+              id: item.id || generateId(),
+              title: String(item.title || '제목 없음'),
+              priority: ['high', 'medium', 'low'].includes(item.priority) ? item.priority : 'medium',
+              dueDate: typeof item.dueDate === 'string' ? item.dueDate : '',
+              tags: Array.isArray(item.tags) ? item.tags.map(normalizeTag).filter(Boolean) : [],
+              notes: typeof item.notes === 'string' ? item.notes : '',
+              completed: Boolean(item.completed),
+              createdAt: Number(item.createdAt) || Date.now()
+            }));
+            saveTodos();
+            render();
+            closeSheet(elBackupModal, elBackupBackdrop, elBackupPanel);
+            showToast(`${todos.length}개의 할 일을 복원했습니다.`);
+          } catch (err) {
+            showToast('올바른 백업 JSON 파일이 아닙니다.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // 완료된 항목 일괄 삭제
+      document.getElementById('btn-clear-completed').addEventListener('click', () => {
+        const before = todos.length;
+        todos = todos.filter(t => !t.completed);
+        const removed = before - todos.length;
+        if (removed > 0) {
+          saveTodos();
+          render();
+          showToast(`완료된 할 일 ${removed}개를 삭제했습니다.`);
+        } else {
+          showToast('삭제할 완료 항목이 없습니다.');
+        }
+        closeSheet(elBackupModal, elBackupBackdrop, elBackupPanel);
+      });
+
+      // 초기화 실행
+      elTodayDate.textContent = formatKoreanToday();
+      initTheme();
+      loadTodos();
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
