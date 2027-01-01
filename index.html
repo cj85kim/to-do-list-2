@@ -170,7 +170,7 @@
       font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
     }
 
-    /* Inactive / Pending Routine Tray (예시 화면 스타일) */
+    /* Inactive / Pending Routine Tray */
     .pending-section { margin-top: 14px; }
     .pending-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -180,7 +180,7 @@
     .pending-card {
       background: var(--card); border: 1px dashed var(--line); border-radius: 14px;
       padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 8px; opacity: 0.85;
+      gap: 10px; margin-bottom: 8px; opacity: 0.88;
     }
     .pending-left { min-width: 0; flex: 1; }
     .pending-title { font-size: 14px; font-weight: 700; color: var(--sub); }
@@ -227,6 +227,10 @@
     .badge.repeat { background: var(--primary-soft); color: var(--primary); }
     .card-right-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .del-btn { border: none; background: transparent; color: var(--sub); font-size: 16px; padding: 4px; cursor: pointer; }
+    .deact-btn {
+      border: none; background: var(--purple-soft); color: var(--purple);
+      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    }
     .apply-btn {
       border: none; background: var(--primary-soft); color: var(--primary);
       font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
@@ -380,7 +384,7 @@
 
       <div class="pending-section" id="pendingSection">
         <div class="pending-head">
-          <span>대기 중인 루틴 (눌러서 일정에 추가)</span>
+          <span>대기열 루틴 (+ 눌러 활성화)</span>
           <span id="pendingCount">0개</span>
         </div>
         <div id="pendingRoutineList"></div>
@@ -390,7 +394,7 @@
     <!-- ROUTINE VIEW -->
     <div id="routineView" class="hidden">
       <div class="routine-info">
-        루틴을 추가하면 달력에 <strong>기본 비활성(대기)</strong> 상태로 들어갑니다. 달력 탭에서 <strong>+</strong> 버튼으로 필요한 날만 일정에 추가하세요.
+        루틴을 추가하면 달력에 <strong>대기열(비활성)</strong> 상태로 들어갑니다. 활성화한 루틴은 <strong>대기</strong>로 내리면 언제든 다시 대기열로 돌아갑니다.
       </div>
       <div class="task-list" id="routineList"></div>
     </div>
@@ -525,7 +529,7 @@
           <label>태그</label>
           <input type="text" id="rTagsInput" placeholder="쉼표로 구분 (예: 쇼핑, 가족)" />
         </div>
-        <button type="submit" class="btn-primary">루틴 저장 (달력에 비활성 등록)</button>
+        <button type="submit" class="btn-primary">루틴 저장 (대기열에 등록)</button>
       </form>
     </div>
   </div>
@@ -542,7 +546,20 @@
         <label>추가할 날짜 선택</label>
         <input type="date" id="applyDateInput" />
       </div>
-      <button class="btn-primary" id="confirmApplyBtn">이 날짜에 대기 루틴 추가</button>
+      <button class="btn-primary" id="confirmApplyBtn">이 날짜에 대기열 추가</button>
+    </div>
+  </div>
+
+  <!-- Routine Task Delete / Deactivate Choice Modal -->
+  <div class="modal-backdrop" id="routineTaskDeleteModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>루틴 일정 처리</h2>
+        <button class="icon-btn" id="closeRoutineTaskDeleteBtn">✕</button>
+      </div>
+      <p id="routineTaskDeleteDesc" style="font-size:14px; line-height:1.5; margin:0 0 16px;"></p>
+      <button class="btn-primary" id="rtDeactivateBtn">대기열로 되돌리기 (비활성화, 유지)</button>
+      <button class="btn-danger" id="rtHardDeleteBtn">완전 삭제</button>
     </div>
   </div>
 
@@ -587,7 +604,7 @@
     const REPEAT_LABELS = { none: '수동', daily: '매일', weekly: '매주', monthly: '매달', yearly: '매년' };
 
     let state = {
-      tasks: [], // active: true(정식 일정, 리스트/달력점 노출) | false(달력 하단 대기 루틴, +로 활성화)
+      tasks: [],
       routines: [],
       view: 'list',
       period: 'day',
@@ -601,7 +618,8 @@
       calMonth: new Date().getMonth(),
       selectedDate: toDateStr(new Date()),
       applyingRoutineId: null,
-      deletingRoutineId: null
+      deletingRoutineId: null,
+      deletingTaskId: null
     };
 
     function toDateStr(d) {
@@ -687,10 +705,11 @@
       return { text: task.dueDate.slice(5), cls: '' };
     }
 
-    function renderTaskCard(task) {
+    function renderTaskCard(task, showDeactivate = false) {
       const due = getDueBadge(task);
       const timeText = formatTimeRange(task.startTime, task.endTime);
       const tagsHtml = (task.tags || []).map(tag => `<span class="badge">#${escapeHtml(tag)}</span>`).join('');
+      const isRoutineTask = Boolean(task.routineId);
       return `
         <div class="task-card ${task.completed ? 'done' : ''}" data-id="${task.id}">
           <button class="check-btn" data-action="toggle">${task.completed ? '✓' : ''}</button>
@@ -701,11 +720,14 @@
               <span class="badge p-${task.priority}">${PRIORITY_LABELS[task.priority] || '중간'}</span>
               ${due ? `<span class="badge ${due.cls}">${due.text}</span>` : ''}
               ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
-              ${task.routineId ? `<span class="badge repeat">🔁 루틴</span>` : ''}
+              ${isRoutineTask ? `<span class="badge repeat">🔁 루틴</span>` : ''}
               ${tagsHtml}
             </div>
           </div>
-          <button class="del-btn" data-action="delete" title="삭제">🗑</button>
+          <div class="card-right-actions">
+            ${(showDeactivate && isRoutineTask) ? `<button class="deact-btn" data-action="deactivate" title="대기열로 되돌리기">대기↩</button>` : ''}
+            <button class="del-btn" data-action="delete" title="삭제">🗑</button>
+          </div>
         </div>
       `;
     }
@@ -715,7 +737,7 @@
       const weekEnd = addDays(today, 6);
 
       return state.tasks.filter(t => {
-        if (!t.active) return false; // 비활성(대기) 루틴은 리스트에서 제외
+        if (!t.active) return false;
         if (!t.dueDate) return true;
         if (state.period === 'day') {
           return t.dueDate === today || (!t.completed && t.dueDate < today);
@@ -782,8 +804,8 @@
 
       const listEl = document.getElementById('taskList');
       listEl.innerHTML = filtered.length
-        ? filtered.map(renderTaskCard).join('')
-        : `<div class="empty-box">${state.period === 'day' ? '오늘' : '7일 이내'} 활성화된 할 일이 없습니다. 달력 탭에서 대기 루틴을 +로 추가해 보세요.</div>`;
+        ? filtered.map(t => renderTaskCard(t, false)).join('')
+        : `<div class="empty-box">${state.period === 'day' ? '오늘' : '7일 이내'} 활성화된 할 일이 없습니다. 달력 탭에서 대기열 루틴을 +로 추가해 보세요.</div>`;
     }
 
     function renderCalendarView() {
@@ -842,8 +864,8 @@
       });
 
       document.getElementById('calTaskList').innerHTML = dayActive.length
-        ? dayActive.map(renderTaskCard).join('')
-        : `<div class="empty-box">활성화된 일정이 없습니다. 아래 대기 루틴의 + 버튼으로 추가해 보세요.</div>`;
+        ? dayActive.map(t => renderTaskCard(t, true)).join('')
+        : `<div class="empty-box">활성화된 일정이 없습니다. 아래 대기열 루틴의 + 버튼으로 추가해 보세요.</div>`;
 
       const dayPending = (pendingByDate[selectedDate] || []).sort((a, b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'));
       document.getElementById('pendingCount').textContent = `${dayPending.length}개`;
@@ -855,7 +877,7 @@
               <div class="pending-card" data-pending-id="${p.id}">
                 <div class="pending-left">
                   <div class="pending-title">${escapeHtml(p.title)}</div>
-                  <div class="pending-sub">${timeText ? `🕒 ${timeText} · ` : ''}비활성 루틴</div>
+                  <div class="pending-sub">${timeText ? `🕒 ${timeText} · ` : ''}대기열</div>
                 </div>
                 <button class="plus-activate-btn" data-activate-id="${p.id}" title="일정에 추가">+</button>
               </div>
@@ -962,7 +984,7 @@
         startTime: routine.startTime || '',
         endTime: routine.endTime || '',
         tags: [...(routine.tags || [])],
-        active: false, // 기본 비활성(대기) 상태
+        active: false,
         completed: false,
         createdAt: Date.now()
       });
@@ -1048,6 +1070,14 @@
       renderWeekdayPicker();
     }
 
+    const rtDeleteModal = document.getElementById('routineTaskDeleteModal');
+    function openRoutineTaskDeleteModal(task) {
+      state.deletingTaskId = task.id;
+      document.getElementById('routineTaskDeleteDesc').textContent =
+        `"${task.title}"은(는) 루틴 일정입니다. 사라지지 않게 대기열로 되돌릴까요, 완전 삭제할까요?`;
+      rtDeleteModal.classList.add('open');
+    }
+
     function handleTaskAction(e) {
       const card = e.target.closest('.task-card');
       if (!card) return;
@@ -1058,8 +1088,15 @@
       const action = actionEl.dataset.action;
       if (action === 'toggle') {
         task.completed = !task.completed; saveTasks(); render();
+      } else if (action === 'deactivate') {
+        task.active = false;
+        task.completed = false;
+        saveTasks();
+        render();
       } else if (action === 'delete') {
-        if (confirm('이 할 일을 삭제할까요?')) {
+        if (task.routineId) {
+          openRoutineTaskDeleteModal(task);
+        } else if (confirm('이 할 일을 삭제할까요?')) {
           state.tasks = state.tasks.filter(t => t.id !== task.id); saveTasks(); render();
         }
       } else if (action === 'edit') {
@@ -1068,6 +1105,25 @@
     }
 
     // Bindings
+    document.getElementById('closeRoutineTaskDeleteBtn').onclick = () => rtDeleteModal.classList.remove('open');
+    rtDeleteModal.onclick = (e) => { if (e.target.id === 'routineTaskDeleteModal') rtDeleteModal.classList.remove('open'); };
+    document.getElementById('rtDeactivateBtn').onclick = () => {
+      const task = state.tasks.find(t => t.id === state.deletingTaskId);
+      if (task) {
+        task.active = false;
+        task.completed = false;
+        saveTasks();
+      }
+      rtDeleteModal.classList.remove('open');
+      render();
+    };
+    document.getElementById('rtHardDeleteBtn').onclick = () => {
+      state.tasks = state.tasks.filter(t => t.id !== state.deletingTaskId);
+      saveTasks();
+      rtDeleteModal.classList.remove('open');
+      render();
+    };
+
     document.getElementById('viewListBtn').onclick = () => { state.view = 'list'; render(); };
     document.getElementById('viewCalBtn').onclick = () => { state.view = 'calendar'; render(); };
     document.getElementById('viewRoutineBtn').onclick = () => { state.view = 'routine'; render(); };
@@ -1105,7 +1161,6 @@
     document.getElementById('taskList').onclick = handleTaskAction;
     document.getElementById('calTaskList').onclick = handleTaskAction;
 
-    // 달력 하단 대기 루틴의 + 버튼으로 활성화
     document.getElementById('pendingRoutineList').onclick = (e) => {
       const btn = e.target.closest('[data-activate-id]');
       if (!btn) return;
@@ -1185,7 +1240,7 @@
         createPendingRoutineTask(r, dateStr);
         saveTasks(); render();
         document.getElementById('applyModal').classList.remove('open');
-        alert(`${dateStr} 달력 하단 대기 루틴에 추가되었습니다.`);
+        alert(`${dateStr} 달력 하단 대기열에 추가되었습니다.`);
       }
     };
 
@@ -1303,7 +1358,7 @@
       saveRoutines(); saveTasks();
       document.getElementById('routineModal').classList.remove('open');
       render();
-      if (addedCount > 0) alert(`${addedCount}건의 대기 루틴이 달력에 등록되었습니다. 달력 탭에서 +로 활성화하세요.`);
+      if (addedCount > 0) alert(`${addedCount}건의 대기열 루틴이 달력에 등록되었습니다. 달력 탭에서 +로 활성화하세요.`);
     };
 
     // Theme
