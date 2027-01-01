@@ -87,10 +87,9 @@
     .view-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
     /* Period Tabs */
-    .period-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
-    .period-tabs::-webkit-scrollbar { display: none; }
+    .period-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .period-tab {
-      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+      flex: 1; text-align: center; padding: 8px 12px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--card); color: var(--sub);
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
@@ -295,19 +294,16 @@
       <button class="view-btn" id="viewRoutineBtn">루틴</button>
     </div>
 
-    <!-- LIST VIEW -->
+    <!-- LIST VIEW (오늘 / 일주일 이내만 표시) -->
     <div id="listView">
       <div class="period-tabs" id="periodTabs">
-        <button class="period-tab active" data-period="all">전체</button>
-        <button class="period-tab" data-period="day">하루</button>
-        <button class="period-tab" data-period="week">일주일</button>
-        <button class="period-tab" data-period="month">한달</button>
-        <button class="period-tab" data-period="year">1년</button>
+        <button class="period-tab active" data-period="day">하루 (오늘)</button>
+        <button class="period-tab" data-period="week">일주일 (7일 이내)</button>
       </div>
 
       <div class="progress-card">
         <div class="progress-top">
-          <span class="progress-label" id="progressLabel">전체 완료 진행률</span>
+          <span class="progress-label" id="progressLabel">오늘 완료 진행률</span>
           <span class="badge-urgent hidden" id="urgentBadge"></span>
         </div>
         <div class="progress-top">
@@ -330,7 +326,7 @@
           <button data-status="done">완료됨</button>
         </div>
         <select id="sortSelect" class="sort-select">
-          <option value="due">마감일·시간순</option>
+          <option value="due">날짜·시간순</option>
           <option value="priority">우선순위순</option>
           <option value="created">최신순</option>
         </select>
@@ -369,7 +365,7 @@
     <!-- ROUTINE VIEW -->
     <div id="routineView" class="hidden">
       <div class="routine-info">
-        루틴을 추가할 때 <strong>반복 간격(매일/매주/매달/매년)</strong>과 기간을 설정하면 달력·리스트에 자동 등록됩니다. <strong>일괄 삭제</strong>로 생성된 일정을 한 번에 지울 수 있습니다.
+        루틴을 추가할 때 <strong>반복 간격(매일/매주/매달/매년)</strong>과 기간을 설정하면 달력에 자동 등록됩니다. 리스트 탭에서는 <strong>오늘과 7일 이내 일정만</strong> 깔끔하게 보입니다.
       </div>
       <div class="task-list" id="routineList"></div>
     </div>
@@ -396,13 +392,8 @@
         </div>
         <div class="row-2">
           <div class="field">
-            <label>기간 구분</label>
-            <select id="periodInput">
-              <option value="day">하루</option>
-              <option value="week">일주일</option>
-              <option value="month">한달</option>
-              <option value="year">1년</option>
-            </select>
+            <label>날짜</label>
+            <input type="date" id="dueInput" />
           </div>
           <div class="field">
             <label>우선순위</label>
@@ -412,10 +403,6 @@
               <option value="low">낮음</option>
             </select>
           </div>
-        </div>
-        <div class="field">
-          <label>날짜</label>
-          <input type="date" id="dueInput" />
         </div>
         <div class="row-2">
           <div class="field">
@@ -575,7 +562,6 @@
     const ROUTINE_KEY = 'todo_mobile_routines_v2';
     const THEME_KEY = 'todo_mobile_theme';
     const PRESET_TAGS = ['업무', '개인', '쇼핑', '운동', '공부'];
-    const PERIOD_LABELS = { all: '전체', day: '하루', week: '일주일', month: '한달', year: '1년' };
     const PRIORITY_LABELS = { high: '높음', medium: '중간', low: '낮음' };
     const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
     const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -585,7 +571,7 @@
       tasks: [],
       routines: [],
       view: 'list',
-      period: 'all',
+      period: 'day', // 'day' | 'week'
       tag: 'all',
       status: 'all',
       sort: 'due',
@@ -676,9 +662,9 @@
     function getDueBadge(task) {
       if (!task.dueDate) return null;
       const today = toDateStr(new Date());
-      if (task.completed) return { text: task.dueDate, cls: '' };
+      if (task.completed) return { text: task.dueDate.slice(5), cls: '' };
       if (task.dueDate < today) return { text: `지남 ${task.dueDate.slice(5)}`, cls: 'due-overdue' };
-      if (task.dueDate === today) return { text: '오늘 마감', cls: 'due-today' };
+      if (task.dueDate === today) return { text: '오늘', cls: 'due-today' };
       return { text: task.dueDate.slice(5), cls: '' };
     }
 
@@ -693,7 +679,6 @@
             <div class="task-title">${escapeHtml(task.title)}</div>
             ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
             <div class="badges">
-              <span class="badge period">${PERIOD_LABELS[task.period] || '하루'}</span>
               <span class="badge p-${task.priority}">${PRIORITY_LABELS[task.priority] || '중간'}</span>
               ${due ? `<span class="badge ${due.cls}">${due.text}</span>` : ''}
               ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
@@ -706,9 +691,25 @@
       `;
     }
 
-    function renderTagFilters() {
+    function getTasksForListPeriod() {
+      const today = toDateStr(new Date());
+      const weekEnd = addDays(today, 6); // 오늘 포함 7일 이내
+
+      return state.tasks.filter(t => {
+        if (!t.dueDate) return true; // 날짜 미지정 항목은 항상 표시
+        if (state.period === 'day') {
+          // 오늘 날짜 일정 또는 기한 지난 미완료 일정만 표시
+          return t.dueDate === today || (!t.completed && t.dueDate < today);
+        } else {
+          // 오늘부터 7일 이내 일정 또는 기한 지난 미완료 일정만 표시
+          return (t.dueDate >= today && t.dueDate <= weekEnd) || (!t.completed && t.dueDate < today);
+        }
+      });
+    }
+
+    function renderTagFilters(baseTasks) {
       const allTags = new Set();
-      state.tasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
+      baseTasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
       const row = document.getElementById('tagFilterRow');
       const chips = [`<button class="chip ${state.tag === 'all' ? 'active' : ''}" data-tag="all">전체 태그</button>`];
       Array.from(allTags).sort().forEach(tag => {
@@ -718,17 +719,17 @@
     }
 
     function renderListView() {
-      const periodTasks = state.period === 'all'
-        ? state.tasks
-        : state.tasks.filter(t => (t.period || 'day') === state.period);
+      const periodTasks = getTasksForListPeriod();
+      const today = toDateStr(new Date());
 
       const total = periodTasks.length;
       const done = periodTasks.filter(t => t.completed).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
-      const today = toDateStr(new Date());
       const urgent = periodTasks.filter(t => !t.completed && t.dueDate && t.dueDate <= today).length;
 
-      document.getElementById('progressLabel').textContent = `${PERIOD_LABELS[state.period]} 완료 진행률`;
+      document.getElementById('progressLabel').textContent = state.period === 'day'
+        ? '오늘 완료 진행률'
+        : '오늘 ~ 7일 이내 진행률';
       document.getElementById('progressPct').textContent = `${pct}%`;
       document.getElementById('progressCount').textContent = `${done} / ${total} 완료`;
       document.getElementById('progressBar').style.width = `${pct}%`;
@@ -741,7 +742,7 @@
         urgentBadge.classList.add('hidden');
       }
 
-      renderTagFilters();
+      renderTagFilters(periodTasks);
 
       let filtered = periodTasks.filter(t => {
         if (state.status === 'active' && t.completed) return false;
@@ -767,7 +768,7 @@
       const listEl = document.getElementById('taskList');
       listEl.innerHTML = filtered.length
         ? filtered.map(renderTaskCard).join('')
-        : `<div class="empty-box">표시할 할 일이 없습니다.</div>`;
+        : `<div class="empty-box">${state.period === 'day' ? '오늘' : '7일 이내'} 예정된 할 일이 없습니다.</div>`;
     }
 
     function renderCalendarView() {
@@ -842,7 +843,7 @@
               ${r.notes ? `<div class="task-notes">${escapeHtml(r.notes)}</div>` : ''}
               <div class="badges">
                 ${repText ? `<span class="badge repeat">🔁 ${repText}</span>` : ''}
-                ${count > 0 ? `<span class="badge">등록됨 ${count}건</span>` : ''}
+                ${count > 0 ? `<span class="badge">달력에 ${count}건</span>` : ''}
                 <span class="badge p-${r.priority}">${PRIORITY_LABELS[r.priority] || '중간'}</span>
                 ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
                 ${tagsHtml}
@@ -920,7 +921,7 @@
         routineId: routine.id,
         title: routine.title,
         notes: routine.notes || '',
-        period: routine.repeatType === 'weekly' ? 'week' : (routine.repeatType === 'monthly' ? 'month' : (routine.repeatType === 'yearly' ? 'year' : 'day')),
+        period: 'day',
         priority: routine.priority || 'medium',
         dueDate: dateStr,
         startTime: routine.startTime || '',
@@ -956,7 +957,6 @@
         document.getElementById('editId').value = task.id;
         document.getElementById('titleInput').value = task.title;
         document.getElementById('notesInput').value = task.notes || '';
-        document.getElementById('periodInput').value = task.period || 'day';
         document.getElementById('priorityInput').value = task.priority || 'medium';
         document.getElementById('dueInput').value = task.dueDate || '';
         document.getElementById('startTimeInput').value = task.startTime || '';
@@ -968,7 +968,6 @@
         document.getElementById('editId').value = '';
         document.getElementById('titleInput').value = '';
         document.getElementById('notesInput').value = '';
-        document.getElementById('periodInput').value = state.period === 'all' ? 'day' : state.period;
         document.getElementById('priorityInput').value = 'medium';
         document.getElementById('dueInput').value = defaultDate || (state.view === 'calendar' ? state.selectedDate : toDateStr(new Date()));
         document.getElementById('startTimeInput').value = '';
@@ -1107,7 +1106,6 @@
       }
     };
 
-    // Bulk Delete Actions
     const bulkModal = document.getElementById('bulkDeleteModal');
     document.getElementById('closeBulkDeleteBtn').onclick = () => bulkModal.classList.remove('open');
     bulkModal.onclick = (e) => { if (e.target.id === 'bulkDeleteModal') bulkModal.classList.remove('open'); };
@@ -1226,7 +1224,6 @@
       const title = document.getElementById('titleInput').value.trim();
       if (!title) return;
       const notes = document.getElementById('notesInput').value.trim();
-      const period = document.getElementById('periodInput').value;
       const priority = document.getElementById('priorityInput').value;
       const dueDate = document.getElementById('dueInput').value;
       const startTime = document.getElementById('startTimeInput').value;
@@ -1236,11 +1233,11 @@
 
       if (id) {
         const target = state.tasks.find(t => t.id === id);
-        if (target) Object.assign(target, { title, notes, period, priority, dueDate, startTime, endTime, tags });
+        if (target) Object.assign(target, { title, notes, priority, dueDate, startTime, endTime, tags });
       } else {
         state.tasks.unshift({
           id: 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          title, notes, period, priority, dueDate, startTime, endTime, tags,
+          title, notes, period: 'day', priority, dueDate, startTime, endTime, tags,
           completed: false, createdAt: Date.now()
         });
       }
@@ -1269,7 +1266,6 @@
         routine = state.routines.find(x => x.id === existingId);
         if (routine) {
           Object.assign(routine, { title, notes, startTime, endTime, repeatType, repeatWeekdays, rangeStart, rangeEnd, priority, tags });
-          // 수정 시 기존 자동생성된 미완료 일정은 새로 교체
           state.tasks = state.tasks.filter(t => !(t.routineId === existingId && !t.completed));
         }
       } else {
@@ -1295,7 +1291,7 @@
       saveRoutines(); saveTasks();
       document.getElementById('routineModal').classList.remove('open');
       render();
-      if (addedCount > 0) alert(`${addedCount}건의 반복 일정이 자동 등록되었습니다.`);
+      if (addedCount > 0) alert(`${addedCount}건의 반복 일정이 달력에 자동 등록되었습니다.`);
     };
 
     // Theme
