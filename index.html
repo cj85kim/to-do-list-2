@@ -22,6 +22,8 @@
       --danger: #ff3b30;
       --warn: #ff9500;
       --ok: #34c759;
+      --purple: #af52de;
+      --purple-soft: rgba(175, 82, 222, 0.14);
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
@@ -58,538 +60,204 @@
       padding-bottom: 96px;
     }
 
-    .app {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 16px 16px 0;
-    }
+    .app { max-width: 560px; margin: 0 auto; padding: 16px 16px 0; }
 
     /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-    .title-wrap p {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: var(--sub);
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .title-wrap h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+    .title-wrap p { margin: 3px 0 0; font-size: 13px; color: var(--sub); }
+    .header-actions { display: flex; gap: 8px; }
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--card); color: var(--text); font-size: 16px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* View Switcher */
+    /* View Switcher (3 tabs) */
     .view-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--line);
-      padding: 3px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      background: var(--line); padding: 3px; border-radius: 12px; margin-bottom: 12px;
     }
     .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--sub);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 8px 0;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: 0.15s;
+      border: none; background: transparent; color: var(--sub);
+      font-size: 13px; font-weight: 700; padding: 8px 0; border-radius: 9px;
+      cursor: pointer; transition: 0.15s;
     }
-    .view-btn.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
+    .view-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
     /* Period Tabs */
-    .period-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
+    .period-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
     .period-tabs::-webkit-scrollbar { display: none; }
     .period-tab {
-      flex: 0 0 auto;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--sub);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); color: var(--sub);
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .period-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .period-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     /* Progress Card */
-    .progress-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-    }
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
+    .progress-card { background: var(--card); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
     .progress-label { font-size: 13px; color: var(--sub); font-weight: 600; }
     .progress-stat { font-size: 13px; color: var(--sub); }
     .progress-stat strong { font-size: 20px; color: var(--primary); margin-right: 4px; }
-    .badge-urgent {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 59, 48, 0.14);
-      color: var(--danger);
-    }
-    .bar-bg {
-      height: 7px;
-      background: var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .badge-urgent { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 59, 48, 0.14); color: var(--danger); }
+    .bar-bg { height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
 
     /* Search & Filter */
-    .search-wrap {
-      position: relative;
-      margin-bottom: 10px;
-    }
+    .search-wrap { position: relative; margin-bottom: 10px; }
     .search-input {
-      width: 100%;
-      padding: 11px 36px 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
+      width: 100%; padding: 11px 36px 11px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 14px; outline: none;
     }
     .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: var(--line);
-      color: var(--text);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      font-size: 12px;
-      cursor: pointer;
-      display: none;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: var(--line); color: var(--text); width: 22px; height: 22px;
+      border-radius: 50%; font-size: 12px; cursor: pointer; display: none;
     }
-    .chip-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 10px;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
-      flex: 0 0 auto;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--sub);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); color: var(--sub);
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .chip.active {
-      background: var(--text);
-      color: var(--card);
-      border-color: var(--text);
-    }
+    .chip.active { background: var(--text); color: var(--card); border-color: var(--text); }
 
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .seg {
-      display: inline-flex;
-      background: var(--line);
-      border-radius: 10px;
-      padding: 2px;
-    }
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .seg { display: inline-flex; background: var(--line); border-radius: 10px; padding: 2px; }
     .seg button {
-      border: none;
-      background: transparent;
-      color: var(--sub);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--sub);
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
     }
-    .seg button.active {
-      background: var(--card);
-      color: var(--text);
-    }
+    .seg button.active { background: var(--card); color: var(--text); }
     select.sort-select {
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 600;
     }
 
     /* Calendar Card */
-    .calendar-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .cal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .cal-nav {
-      display: flex;
-      gap: 6px;
-    }
+    .calendar-card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-title { font-size: 16px; font-weight: 800; }
+    .cal-nav { display: flex; gap: 6px; }
     .cal-nav button {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .cal-weekdays, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-    }
-    .cal-weekdays div {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sub);
-      padding-bottom: 6px;
-    }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-weekdays div { font-size: 11px; font-weight: 700; color: var(--sub); padding-bottom: 6px; }
     .cal-weekdays div:first-child { color: var(--danger); }
     .cal-weekdays div:last-child { color: var(--primary); }
     .cal-day {
-      aspect-ratio: 1 / 1.05;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-      gap: 3px;
+      aspect-ratio: 1 / 1.05; border-radius: 10px; border: 1px solid transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; cursor: pointer; gap: 3px;
     }
     .cal-day.other-month { color: var(--sub); opacity: 0.4; }
     .cal-day.today { border-color: var(--primary); color: var(--primary); }
-    .cal-day.selected {
-      background: var(--primary);
-      color: #fff;
-    }
-    .cal-dots {
-      display: flex;
-      gap: 2px;
-      height: 5px;
-    }
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
+    .cal-day.selected { background: var(--primary); color: #fff; }
+    .cal-dots { display: flex; gap: 2px; height: 5px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
     .cal-dot.high { background: var(--danger); }
     .cal-dot.done { background: var(--ok); }
     .cal-day.selected .cal-dot { background: #fff; }
-    .cal-selected-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 12px 2px 8px;
+    .cal-selected-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 2px 8px; gap: 6px; }
+    .cal-selected-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .cal-actions { display: flex; gap: 6px; }
+    .small-btn {
+      border: none; background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
     }
-    .cal-selected-head h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .cal-add-btn {
-      border: none;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+    .small-btn.routine { background: var(--purple-soft); color: var(--purple); }
+
+    /* Routine banner */
+    .routine-info {
+      background: var(--card); border-radius: 14px; padding: 12px 14px;
+      box-shadow: var(--shadow); margin-bottom: 12px; font-size: 13px; color: var(--sub); line-height: 1.45;
     }
 
     /* Task Cards */
     .task-list { display: flex; flex-direction: column; gap: 10px; }
     .task-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      background: var(--card); border-radius: 16px; padding: 13px 14px;
+      box-shadow: var(--shadow); display: flex; align-items: flex-start; gap: 12px;
     }
     .task-card.done { opacity: 0.62; }
     .check-btn {
-      flex: 0 0 24px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--sub);
-      background: transparent;
-      color: #fff;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-top: 2px;
+      flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--sub); background: transparent; color: #fff; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 2px;
     }
-    .task-card.done .check-btn {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
+    .task-card.done .check-btn { background: var(--primary); border-color: var(--primary); }
     .task-body { flex: 1; min-width: 0; cursor: pointer; }
-    .task-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.35;
-      word-break: break-word;
-    }
+    .task-title { font-size: 15px; font-weight: 700; line-height: 1.35; word-break: break-word; }
     .task-card.done .task-title { text-decoration: line-through; color: var(--sub); }
-    .task-notes {
-      font-size: 13px;
-      color: var(--sub);
-      margin-top: 4px;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: var(--bg);
-      color: var(--sub);
-    }
+    .task-notes { font-size: 13px; color: var(--sub); margin-top: 4px; line-height: 1.4; word-break: break-word; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--bg); color: var(--sub); }
     .badge.p-high { background: rgba(255, 59, 48, 0.14); color: var(--danger); }
     .badge.p-medium { background: rgba(255, 149, 0, 0.14); color: var(--warn); }
     .badge.p-low { background: rgba(52, 199, 89, 0.14); color: var(--ok); }
     .badge.due-overdue { background: var(--danger); color: #fff; }
     .badge.due-today { background: var(--primary-soft); color: var(--primary); }
+    .badge.time { background: var(--purple-soft); color: var(--purple); }
     .badge.period { background: rgba(142, 142, 147, 0.16); color: var(--text); }
-    .del-btn {
-      border: none;
-      background: transparent;
-      color: var(--sub);
-      font-size: 16px;
-      padding: 4px;
-      cursor: pointer;
+    .card-right-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .del-btn { border: none; background: transparent; color: var(--sub); font-size: 16px; padding: 4px; cursor: pointer; }
+    .apply-btn {
+      border: none; background: var(--primary-soft); color: var(--primary);
+      font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
 
-    .empty-box {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--sub);
-      font-size: 14px;
-    }
+    .empty-box { background: var(--card); border-radius: 16px; padding: 32px 16px; text-align: center; color: var(--sub); font-size: 14px; }
     .reset-btn {
-      margin-top: 10px;
-      border: none;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      margin-top: 10px; border: none; background: var(--primary-soft); color: var(--primary);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     /* FAB */
     .fab {
-      position: fixed;
-      right: 20px;
-      bottom: 24px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 30px;
-      font-weight: 400;
-      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 20;
+      position: fixed; right: 20px; bottom: 24px; width: 58px; height: 58px;
+      border-radius: 50%; border: none; background: var(--primary); color: #fff;
+      font-size: 30px; font-weight: 400; box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 20;
     }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .sheet {
-      width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 18px 26px;
-      max-height: 92vh;
-      overflow-y: auto;
+      width: 100%; max-width: 560px; background: var(--card);
+      border-radius: 22px 22px 0 0; padding: 18px 18px 26px; max-height: 92vh; overflow-y: auto;
     }
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
     .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
+      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit; outline: none;
     }
     .field textarea { resize: vertical; min-height: 68px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .preset-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .preset-tag {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .preset-tag.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .preset-tag.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary {
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      padding: 13px;
-      border-radius: 13px;
-      cursor: pointer;
-      margin-top: 4px;
+      width: 100%; border: none; background: var(--primary); color: #fff;
+      font-size: 15px; font-weight: 800; padding: 13px; border-radius: 13px; cursor: pointer; margin-top: 4px;
     }
     .btn-secondary {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-bottom: 8px;
+      width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      font-size: 14px; font-weight: 700; padding: 11px; border-radius: 12px; cursor: pointer; margin-bottom: 8px;
     }
     .hidden { display: none !important; }
   </style>
@@ -608,8 +276,9 @@
     </div>
 
     <div class="view-switch">
-      <button class="view-btn active" id="viewListBtn">리스트 보기</button>
-      <button class="view-btn" id="viewCalBtn">달력 보기</button>
+      <button class="view-btn active" id="viewListBtn">리스트</button>
+      <button class="view-btn" id="viewCalBtn">달력</button>
+      <button class="view-btn" id="viewRoutineBtn">루틴</button>
     </div>
 
     <!-- LIST VIEW -->
@@ -647,7 +316,7 @@
           <button data-status="done">완료됨</button>
         </div>
         <select id="sortSelect" class="sort-select">
-          <option value="due">마감일순</option>
+          <option value="due">마감일·시간순</option>
           <option value="priority">우선순위순</option>
           <option value="created">최신순</option>
         </select>
@@ -675,13 +344,24 @@
 
       <div class="cal-selected-head">
         <h3 id="calSelectedTitle"></h3>
-        <button class="cal-add-btn" id="calQuickAddBtn">+ 이 날짜에 추가</button>
+        <div class="cal-actions">
+          <button class="small-btn routine" id="calAddRoutineBtn">루틴 불러오기</button>
+          <button class="small-btn" id="calQuickAddBtn">+ 추가</button>
+        </div>
       </div>
       <div class="task-list" id="calTaskList"></div>
     </div>
+
+    <!-- ROUTINE VIEW -->
+    <div id="routineView" class="hidden">
+      <div class="routine-info">
+        자주 반복하는 업무를 미리 등록해 두고 <strong>일정에 추가</strong> 버튼을 누르면 선택한 날짜의 할 일 목록에 바로 복사됩니다.
+      </div>
+      <div class="task-list" id="routineList"></div>
+    </div>
   </div>
 
-  <button class="fab" id="fabBtn" title="새 할 일 추가">+</button>
+  <button class="fab" id="fabBtn" title="새 항목 추가">+</button>
 
   <!-- Task Modal -->
   <div class="modal-backdrop" id="taskModal">
@@ -694,7 +374,7 @@
         <input type="hidden" id="editId" />
         <div class="field">
           <label>할 일 제목 *</label>
-          <input type="text" id="titleInput" required placeholder="예: 장보기, 보고서 작성" />
+          <input type="text" id="titleInput" required placeholder="예: 아침 운동, 일일 점검" />
         </div>
         <div class="field">
           <label>메모</label>
@@ -720,16 +400,103 @@
           </div>
         </div>
         <div class="field">
-          <label>마감일 (달력에 표시됩니다)</label>
+          <label>날짜 (달력에 표시됩니다)</label>
           <input type="date" id="dueInput" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>시작 시간</label>
+            <input type="time" id="startTimeInput" />
+          </div>
+          <div class="field">
+            <label>끝나는 시간</label>
+            <input type="time" id="endTimeInput" />
+          </div>
         </div>
         <div class="field">
           <label>태그</label>
           <div class="preset-tags" id="presetTags"></div>
-          <input type="text" id="customTagsInput" placeholder="직접 입력 (쉼표로 구분: 예: 가족, 여행)" />
+          <input type="text" id="customTagsInput" placeholder="직접 입력 (쉼표로 구분: 예: 가족, 회의)" />
         </div>
-        <button type="submit" class="btn-primary" id="saveTaskBtn">저장하기</button>
+        <button type="submit" class="btn-primary">저장하기</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Routine Edit Modal -->
+  <div class="modal-backdrop" id="routineModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="routineModalTitle">새 루틴 업무</h2>
+        <button class="icon-btn" id="closeRoutineModalBtn">✕</button>
+      </div>
+      <form id="routineForm">
+        <input type="hidden" id="editRoutineId" />
+        <div class="field">
+          <label>루틴 제목 *</label>
+          <input type="text" id="rTitleInput" required placeholder="예: 이메일 확인, 웨이트 트레이닝" />
+        </div>
+        <div class="field">
+          <label>메모</label>
+          <textarea id="rNotesInput" placeholder="반복 시 참고할 내용을 입력하세요"></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>시작 시간</label>
+            <input type="time" id="rStartTimeInput" />
+          </div>
+          <div class="field">
+            <label>끝나는 시간</label>
+            <input type="time" id="rEndTimeInput" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>기본 기간</label>
+            <select id="rPeriodInput">
+              <option value="day">하루</option>
+              <option value="week">일주일</option>
+              <option value="month">한달</option>
+              <option value="year">1년</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>우선순위</label>
+            <select id="rPriorityInput">
+              <option value="high">높음</option>
+              <option value="medium" selected>중간</option>
+              <option value="low">낮음</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>태그</label>
+          <input type="text" id="rTagsInput" placeholder="쉼표로 구분 (예: 업무, 운동)" />
+        </div>
+        <button type="submit" class="btn-primary">루틴 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Apply Routine to Date Modal -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>일정에 루틴 추가</h2>
+        <button class="icon-btn" id="closeApplyBtn">✕</button>
+      </div>
+      <div id="applySingleArea" class="hidden">
+        <p id="applyRoutineName" style="font-size:14px; font-weight:700; margin:0 0 12px;"></p>
+        <div class="field">
+          <label>추가할 날짜 선택</label>
+          <input type="date" id="applyDateInput" />
+        </div>
+        <button class="btn-primary" id="confirmApplyBtn">이 날짜에 추가하기</button>
+      </div>
+      <div id="applyPickerArea" class="hidden">
+        <p id="applyTargetDateText" style="font-size:13px; color:var(--sub); margin:0 0 12px;"></p>
+        <div class="task-list" id="applyPickerList"></div>
+      </div>
     </div>
   </div>
 
@@ -741,7 +508,7 @@
         <button class="icon-btn" id="closeBackupBtn">✕</button>
       </div>
       <p style="font-size:13px; color:var(--sub); margin:0 0 14px; line-height:1.5;">
-        현재 데이터는 이 기기 브라우저에만 저장됩니다. 기기 변경이나 캐시 삭제 전에 JSON 파일로 백업해 두세요.
+        할 일과 루틴 데이터가 이 기기 브라우저에 함께 저장됩니다. 기기 변경 전에 JSON 파일로 백업해 두세요.
       </p>
       <button class="btn-secondary" id="exportBtn">JSON 파일로 백업(내보내기)</button>
       <button class="btn-secondary" id="importTriggerBtn">JSON 파일 불러오기(복원)</button>
@@ -751,6 +518,7 @@
 
   <script>
     const STORAGE_KEY = 'todo_mobile_app_v2';
+    const ROUTINE_KEY = 'todo_mobile_routines_v1';
     const THEME_KEY = 'todo_mobile_theme';
     const PRESET_TAGS = ['업무', '개인', '쇼핑', '운동', '공부'];
     const PERIOD_LABELS = { all: '전체', day: '하루', week: '일주일', month: '한달', year: '1년' };
@@ -759,6 +527,7 @@
 
     let state = {
       tasks: [],
+      routines: [],
       view: 'list',
       period: 'all',
       tag: 'all',
@@ -768,14 +537,12 @@
       selectedPresetTags: [],
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
-      selectedDate: toDateStr(new Date())
+      selectedDate: toDateStr(new Date()),
+      applyingRoutineId: null
     };
 
     function toDateStr(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function formatTodayHeader() {
@@ -784,7 +551,14 @@
       return `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
     }
 
-    function loadTasks() {
+    function formatTimeRange(start, end) {
+      if (start && end) return `${start} ~ ${end}`;
+      if (start) return `${start} 시작`;
+      if (end) return `~ ${end}`;
+      return '';
+    }
+
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('todo_mobile_app_v1');
         if (raw) {
@@ -793,43 +567,56 @@
             state.tasks = parsed.map(t => ({
               ...t,
               period: t.period || 'day',
+              startTime: t.startTime || '',
+              endTime: t.endTime || '',
               tags: Array.isArray(t.tags) ? t.tags : []
             }));
-            return;
           }
         }
       } catch (e) {}
 
-      const today = toDateStr(new Date());
-      state.tasks = [
-        {
-          id: 'sample-1',
-          title: '달력 보기에서 날짜별 일정 확인하기',
-          notes: '상단의 [달력 보기] 버튼을 눌러 날짜를 선택해 보세요.',
-          period: 'day',
-          priority: 'high',
-          dueDate: today,
-          tags: ['개인'],
-          completed: false,
-          createdAt: Date.now()
-        },
-        {
-          id: 'sample-2',
-          title: '이번 주 장보기 목록 정리',
-          notes: '우측 아래 + 버튼으로 기간(일주일/한달/1년)을 골라 추가할 수 있습니다.',
-          period: 'week',
-          priority: 'medium',
-          dueDate: today,
-          tags: ['쇼핑'],
-          completed: false,
-          createdAt: Date.now() - 1000
+      try {
+        const rRaw = localStorage.getItem(ROUTINE_KEY);
+        if (rRaw) {
+          const parsed = JSON.parse(rRaw);
+          if (Array.isArray(parsed)) state.routines = parsed;
         }
-      ];
-      saveTasks();
+      } catch (e) {}
+
+      if (!state.routines.length) {
+        state.routines = [
+          {
+            id: 'r-sample-1',
+            title: '웨이트 + 유산소 운동',
+            notes: '웨이트 40분, 유산소 30분',
+            startTime: '19:00',
+            endTime: '20:10',
+            period: 'day',
+            priority: 'medium',
+            tags: ['운동']
+          },
+          {
+            id: 'r-sample-2',
+            title: '주간 업무 및 일정 점검',
+            notes: '핵심 할 일 우선순위 정리',
+            startTime: '09:00',
+            endTime: '09:30',
+            period: 'week',
+            priority: 'high',
+            tags: ['업무']
+          }
+        ];
+        saveRoutines();
+      }
     }
 
-    function saveTasks() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+    function saveTasks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks)); }
+    function saveRoutines() { localStorage.setItem(ROUTINE_KEY, JSON.stringify(state.routines)); }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
     function getDueBadge(task) {
@@ -841,14 +628,9 @@
       return { text: task.dueDate.slice(5), cls: '' };
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
     function renderTaskCard(task) {
       const due = getDueBadge(task);
+      const timeText = formatTimeRange(task.startTime, task.endTime);
       const tagsHtml = (task.tags || []).map(tag => `<span class="badge">#${escapeHtml(tag)}</span>`).join('');
       return `
         <div class="task-card ${task.completed ? 'done' : ''}" data-id="${task.id}">
@@ -860,6 +642,7 @@
               <span class="badge period">${PERIOD_LABELS[task.period] || '하루'}</span>
               <span class="badge p-${task.priority}">${PRIORITY_LABELS[task.priority] || '중간'}</span>
               ${due ? `<span class="badge ${due.cls}">${due.text}</span>` : ''}
+              ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
               ${tagsHtml}
             </div>
           </div>
@@ -919,42 +702,18 @@
 
       filtered.sort((a, b) => {
         if (a.completed !== b.completed) return a.completed ? 1 : -1;
-        if (state.sort === 'priority') {
-          return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
-        }
-        if (state.sort === 'created') {
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        }
-        const ad = a.dueDate || '9999-99-99';
-        const bd = b.dueDate || '9999-99-99';
+        if (state.sort === 'priority') return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
+        if (state.sort === 'created') return (b.createdAt || 0) - (a.createdAt || 0);
+        const ad = `${a.dueDate || '9999-99-99'} ${a.startTime || '99:99'}`;
+        const bd = `${b.dueDate || '9999-99-99'} ${b.startTime || '99:99'}`;
         return ad.localeCompare(bd);
       });
 
       const listEl = document.getElementById('taskList');
       if (!filtered.length) {
-        listEl.innerHTML = `
-          <div class="empty-box">
-            표시할 할 일이 없습니다.
-            ${(state.search || state.tag !== 'all' || state.status !== 'all')
-              ? '<div><button class="reset-btn" id="resetFilterBtn">필터 초기화</button></div>'
-              : ''}
-          </div>
-        `;
-        const rb = document.getElementById('resetFilterBtn');
-        if (rb) {
-          rb.onclick = () => {
-            state.search = '';
-            state.tag = 'all';
-            state.status = 'all';
-            document.getElementById('searchInput').value = '';
-            document.getElementById('searchClear').style.display = 'none';
-            document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
-            render();
-          };
-        }
+        listEl.innerHTML = `<div class="empty-box">표시할 할 일이 없습니다.</div>`;
         return;
       }
-
       listEl.innerHTML = filtered.map(renderTaskCard).join('');
     }
 
@@ -962,8 +721,7 @@
       const { calYear, calMonth, selectedDate } = state;
       document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
 
-      const firstDay = new Date(calYear, calMonth, 1);
-      const startWeekday = firstDay.getDay();
+      const startWeekday = new Date(calYear, calMonth, 1).getDay();
       const startDate = new Date(calYear, calMonth, 1 - startWeekday);
       const todayStr = toDateStr(new Date());
 
@@ -999,43 +757,74 @@
       const sel = new Date(selectedDate + 'T00:00:00');
       const days = ['일', '월', '화', '수', '목', '금', '토'];
       document.getElementById('calSelectedTitle').textContent =
-        `${sel.getMonth() + 1}월 ${sel.getDate()}일 (${days[sel.getDay()]}) 일정`;
+        `${sel.getMonth() + 1}월 ${sel.getDate()}일 (${days[sel.getDay()]})`;
 
       const dayTasks = (byDate[selectedDate] || []).sort((a, b) => {
         if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        const at = a.startTime || '99:99';
+        const bt = b.startTime || '99:99';
+        if (at !== bt) return at.localeCompare(bt);
         return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
       });
 
       const calList = document.getElementById('calTaskList');
-      if (!dayTasks.length) {
-        calList.innerHTML = `<div class="empty-box">선택한 날짜에 등록된 할 일이 없습니다.</div>`;
-      } else {
-        calList.innerHTML = dayTasks.map(renderTaskCard).join('');
+      calList.innerHTML = dayTasks.length
+        ? dayTasks.map(renderTaskCard).join('')
+        : `<div class="empty-box">선택한 날짜에 등록된 할 일이 없습니다.</div>`;
+    }
+
+    function renderRoutineView() {
+      const list = document.getElementById('routineList');
+      if (!state.routines.length) {
+        list.innerHTML = `<div class="empty-box">등록된 루틴 업무가 없습니다. 우측 아래 + 버튼으로 추가해 보세요.</div>`;
+        return;
       }
+      list.innerHTML = state.routines.map(r => {
+        const timeText = formatTimeRange(r.startTime, r.endTime);
+        const tagsHtml = (r.tags || []).map(tag => `<span class="badge">#${escapeHtml(tag)}</span>`).join('');
+        return `
+          <div class="task-card" data-rid="${r.id}">
+            <div class="task-body" data-raction="edit">
+              <div class="task-title">${escapeHtml(r.title)}</div>
+              ${r.notes ? `<div class="task-notes">${escapeHtml(r.notes)}</div>` : ''}
+              <div class="badges">
+                <span class="badge period">${PERIOD_LABELS[r.period] || '하루'}</span>
+                <span class="badge p-${r.priority}">${PRIORITY_LABELS[r.priority] || '중간'}</span>
+                ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
+                ${tagsHtml}
+              </div>
+            </div>
+            <div class="card-right-actions">
+              <button class="apply-btn" data-raction="apply">일정에 추가</button>
+              <button class="del-btn" data-raction="delete" title="삭제">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function render() {
       document.getElementById('todayText').textContent = formatTodayHeader();
-      const isList = state.view === 'list';
-      document.getElementById('listView').classList.toggle('hidden', !isList);
-      document.getElementById('calendarView').classList.toggle('hidden', isList);
-      document.getElementById('viewListBtn').classList.toggle('active', isList);
-      document.getElementById('viewCalBtn').classList.toggle('active', !isList);
+      document.getElementById('listView').classList.toggle('hidden', state.view !== 'list');
+      document.getElementById('calendarView').classList.toggle('hidden', state.view !== 'calendar');
+      document.getElementById('routineView').classList.toggle('hidden', state.view !== 'routine');
 
-      if (isList) renderListView();
-      else renderCalendarView();
+      document.getElementById('viewListBtn').classList.toggle('active', state.view === 'list');
+      document.getElementById('viewCalBtn').classList.toggle('active', state.view === 'calendar');
+      document.getElementById('viewRoutineBtn').classList.toggle('active', state.view === 'routine');
+
+      if (state.view === 'list') renderListView();
+      else if (state.view === 'calendar') renderCalendarView();
+      else renderRoutineView();
     }
 
     function renderPresetTags() {
-      const wrap = document.getElementById('presetTags');
-      wrap.innerHTML = PRESET_TAGS.map(tag => `
-        <button type="button" class="preset-tag ${state.selectedPresetTags.includes(tag) ? 'active' : ''}" data-preset="${tag}">
-          #${tag}
-        </button>
+      document.getElementById('presetTags').innerHTML = PRESET_TAGS.map(tag => `
+        <button type="button" class="preset-tag ${state.selectedPresetTags.includes(tag) ? 'active' : ''}" data-preset="${tag}">#${tag}</button>
       `).join('');
     }
 
-    function openModal(task = null, defaultDate = null) {
+    function openTaskModal(task = null, defaultDate = null) {
       document.getElementById('taskModal').classList.add('open');
       if (task) {
         document.getElementById('modalTitle').textContent = '할 일 수정';
@@ -1045,9 +834,10 @@
         document.getElementById('periodInput').value = task.period || 'day';
         document.getElementById('priorityInput').value = task.priority || 'medium';
         document.getElementById('dueInput').value = task.dueDate || '';
+        document.getElementById('startTimeInput').value = task.startTime || '';
+        document.getElementById('endTimeInput').value = task.endTime || '';
         state.selectedPresetTags = (task.tags || []).filter(t => PRESET_TAGS.includes(t));
-        const custom = (task.tags || []).filter(t => !PRESET_TAGS.includes(t));
-        document.getElementById('customTagsInput').value = custom.join(', ');
+        document.getElementById('customTagsInput').value = (task.tags || []).filter(t => !PRESET_TAGS.includes(t)).join(', ');
       } else {
         document.getElementById('modalTitle').textContent = '새 할 일';
         document.getElementById('editId').value = '';
@@ -1056,14 +846,55 @@
         document.getElementById('periodInput').value = state.period === 'all' ? 'day' : state.period;
         document.getElementById('priorityInput').value = 'medium';
         document.getElementById('dueInput').value = defaultDate || (state.view === 'calendar' ? state.selectedDate : toDateStr(new Date()));
+        document.getElementById('startTimeInput').value = '';
+        document.getElementById('endTimeInput').value = '';
         state.selectedPresetTags = [];
         document.getElementById('customTagsInput').value = '';
       }
       renderPresetTags();
     }
 
-    function closeModal() {
-      document.getElementById('taskModal').classList.remove('open');
+    function openRoutineModal(routine = null) {
+      document.getElementById('routineModal').classList.add('open');
+      if (routine) {
+        document.getElementById('routineModalTitle').textContent = '루틴 업무 수정';
+        document.getElementById('editRoutineId').value = routine.id;
+        document.getElementById('rTitleInput').value = routine.title;
+        document.getElementById('rNotesInput').value = routine.notes || '';
+        document.getElementById('rStartTimeInput').value = routine.startTime || '';
+        document.getElementById('rEndTimeInput').value = routine.endTime || '';
+        document.getElementById('rPeriodInput').value = routine.period || 'day';
+        document.getElementById('rPriorityInput').value = routine.priority || 'medium';
+        document.getElementById('rTagsInput').value = (routine.tags || []).join(', ');
+      } else {
+        document.getElementById('routineModalTitle').textContent = '새 루틴 업무';
+        document.getElementById('editRoutineId').value = '';
+        document.getElementById('rTitleInput').value = '';
+        document.getElementById('rNotesInput').value = '';
+        document.getElementById('rStartTimeInput').value = '';
+        document.getElementById('rEndTimeInput').value = '';
+        document.getElementById('rPeriodInput').value = 'day';
+        document.getElementById('rPriorityInput').value = 'medium';
+        document.getElementById('rTagsInput').value = '';
+      }
+    }
+
+    function addRoutineToDate(routine, dateStr) {
+      state.tasks.unshift({
+        id: 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title: routine.title,
+        notes: routine.notes || '',
+        period: routine.period || 'day',
+        priority: routine.priority || 'medium',
+        dueDate: dateStr,
+        startTime: routine.startTime || '',
+        endTime: routine.endTime || '',
+        tags: [...(routine.tags || [])],
+        completed: false,
+        createdAt: Date.now()
+      });
+      saveTasks();
+      render();
     }
 
     function handleTaskAction(e) {
@@ -1071,29 +902,24 @@
       if (!card) return;
       const actionEl = e.target.closest('[data-action]');
       if (!actionEl) return;
-      const id = card.dataset.id;
-      const task = state.tasks.find(t => t.id === id);
+      const task = state.tasks.find(t => t.id === card.dataset.id);
       if (!task) return;
-
       const action = actionEl.dataset.action;
       if (action === 'toggle') {
-        task.completed = !task.completed;
-        saveTasks();
-        render();
+        task.completed = !task.completed; saveTasks(); render();
       } else if (action === 'delete') {
         if (confirm('이 할 일을 삭제할까요?')) {
-          state.tasks = state.tasks.filter(t => t.id !== id);
-          saveTasks();
-          render();
+          state.tasks = state.tasks.filter(t => t.id !== task.id); saveTasks(); render();
         }
       } else if (action === 'edit') {
-        openModal(task);
+        openTaskModal(task);
       }
     }
 
-    // Event bindings
+    // Bindings
     document.getElementById('viewListBtn').onclick = () => { state.view = 'list'; render(); };
     document.getElementById('viewCalBtn').onclick = () => { state.view = 'calendar'; render(); };
+    document.getElementById('viewRoutineBtn').onclick = () => { state.view = 'routine'; render(); };
 
     document.getElementById('periodTabs').onclick = (e) => {
       const btn = e.target.closest('.period-tab');
@@ -1102,14 +928,11 @@
       document.querySelectorAll('.period-tab').forEach(b => b.classList.toggle('active', b === btn));
       render();
     };
-
     document.getElementById('tagFilterRow').onclick = (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
-      state.tag = chip.dataset.tag;
-      render();
+      state.tag = chip.dataset.tag; render();
     };
-
     document.getElementById('statusSeg').onclick = (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -1117,7 +940,6 @@
       document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('active', b === btn));
       render();
     };
-
     document.getElementById('sortSelect').onchange = (e) => { state.sort = e.target.value; render(); };
 
     const searchInput = document.getElementById('searchInput');
@@ -1127,59 +949,117 @@
       searchClear.style.display = state.search ? 'block' : 'none';
       render();
     };
-    searchClear.onclick = () => {
-      searchInput.value = '';
-      state.search = '';
-      searchClear.style.display = 'none';
-      render();
-    };
+    searchClear.onclick = () => { searchInput.value = ''; state.search = ''; searchClear.style.display = 'none'; render(); };
 
     document.getElementById('taskList').onclick = handleTaskAction;
     document.getElementById('calTaskList').onclick = handleTaskAction;
 
+    document.getElementById('routineList').onclick = (e) => {
+      const card = e.target.closest('.task-card');
+      if (!card) return;
+      const actionEl = e.target.closest('[data-raction]');
+      if (!actionEl) return;
+      const r = state.routines.find(x => x.id === card.dataset.rid);
+      if (!r) return;
+      const act = actionEl.dataset.raction;
+      if (act === 'edit') {
+        openRoutineModal(r);
+      } else if (act === 'delete') {
+        if (confirm('이 루틴 업무를 삭제할까요?')) {
+          state.routines = state.routines.filter(x => x.id !== r.id); saveRoutines(); render();
+        }
+      } else if (act === 'apply') {
+        state.applyingRoutineId = r.id;
+        document.getElementById('applySingleArea').classList.remove('hidden');
+        document.getElementById('applyPickerArea').classList.add('hidden');
+        document.getElementById('applyRoutineName').textContent = `루틴: ${r.title}`;
+        document.getElementById('applyDateInput').value = state.selectedDate || toDateStr(new Date());
+        document.getElementById('applyModal').classList.add('open');
+      }
+    };
+
+    document.getElementById('confirmApplyBtn').onclick = () => {
+      const r = state.routines.find(x => x.id === state.applyingRoutineId);
+      const dateStr = document.getElementById('applyDateInput').value;
+      if (r && dateStr) {
+        addRoutineToDate(r, dateStr);
+        document.getElementById('applyModal').classList.remove('open');
+        alert(`${dateStr} 일정에 추가되었습니다.`);
+      }
+    };
+
+    document.getElementById('calAddRoutineBtn').onclick = () => {
+      document.getElementById('applySingleArea').classList.add('hidden');
+      document.getElementById('applyPickerArea').classList.remove('hidden');
+      document.getElementById('applyTargetDateText').textContent = `${state.selectedDate} 일정에 추가할 루틴을 선택하세요.`;
+      const list = document.getElementById('applyPickerList');
+      if (!state.routines.length) {
+        list.innerHTML = `<div class="empty-box">등록된 루틴이 없습니다. 상단 [루틴] 탭에서 먼저 추가해 주세요.</div>`;
+      } else {
+        list.innerHTML = state.routines.map(r => {
+          const t = formatTimeRange(r.startTime, r.endTime);
+          return `
+            <div class="task-card" data-pick-rid="${r.id}">
+              <div class="task-body">
+                <div class="task-title">${escapeHtml(r.title)}</div>
+                ${t ? `<div class="badges"><span class="badge time">🕒 ${t}</span></div>` : ''}
+              </div>
+              <button class="apply-btn">추가</button>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('applyModal').classList.add('open');
+    };
+
+    document.getElementById('applyPickerList').onclick = (e) => {
+      const card = e.target.closest('[data-pick-rid]');
+      if (!card) return;
+      const r = state.routines.find(x => x.id === card.dataset.pickRid);
+      if (r) {
+        addRoutineToDate(r, state.selectedDate);
+        document.getElementById('applyModal').classList.remove('open');
+      }
+    };
+
+    document.getElementById('closeApplyBtn').onclick = () => document.getElementById('applyModal').classList.remove('open');
+    document.getElementById('applyModal').onclick = (e) => { if (e.target.id === 'applyModal') document.getElementById('applyModal').classList.remove('open'); };
+
     document.getElementById('calPrevBtn').onclick = () => {
-      state.calMonth -= 1;
-      if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
-      renderCalendarView();
+      state.calMonth -= 1; if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; } renderCalendarView();
     };
     document.getElementById('calNextBtn').onclick = () => {
-      state.calMonth += 1;
-      if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; }
-      renderCalendarView();
+      state.calMonth += 1; if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; } renderCalendarView();
     };
     document.getElementById('calTodayBtn').onclick = () => {
-      const now = new Date();
-      state.calYear = now.getFullYear();
-      state.calMonth = now.getMonth();
-      state.selectedDate = toDateStr(now);
-      renderCalendarView();
+      const now = new Date(); state.calYear = now.getFullYear(); state.calMonth = now.getMonth(); state.selectedDate = toDateStr(now); renderCalendarView();
     };
     document.getElementById('calGrid').onclick = (e) => {
       const cell = e.target.closest('.cal-day');
       if (!cell) return;
       state.selectedDate = cell.dataset.date;
       const d = new Date(state.selectedDate + 'T00:00:00');
-      state.calYear = d.getFullYear();
-      state.calMonth = d.getMonth();
+      state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
       renderCalendarView();
     };
-    document.getElementById('calQuickAddBtn').onclick = () => openModal(null, state.selectedDate);
+    document.getElementById('calQuickAddBtn').onclick = () => openTaskModal(null, state.selectedDate);
 
-    document.getElementById('fabBtn').onclick = () => openModal();
-    document.getElementById('closeModalBtn').onclick = closeModal;
-    document.getElementById('taskModal').onclick = (e) => {
-      if (e.target.id === 'taskModal') closeModal();
+    document.getElementById('fabBtn').onclick = () => {
+      if (state.view === 'routine') openRoutineModal();
+      else openTaskModal();
     };
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('taskModal').classList.remove('open');
+    document.getElementById('taskModal').onclick = (e) => { if (e.target.id === 'taskModal') document.getElementById('taskModal').classList.remove('open'); };
+    document.getElementById('closeRoutineModalBtn').onclick = () => document.getElementById('routineModal').classList.remove('open');
+    document.getElementById('routineModal').onclick = (e) => { if (e.target.id === 'routineModal') document.getElementById('routineModal').classList.remove('open'); };
 
     document.getElementById('presetTags').onclick = (e) => {
       const btn = e.target.closest('.preset-tag');
       if (!btn) return;
       const tag = btn.dataset.preset;
-      if (state.selectedPresetTags.includes(tag)) {
-        state.selectedPresetTags = state.selectedPresetTags.filter(t => t !== tag);
-      } else {
-        state.selectedPresetTags.push(tag);
-      }
+      state.selectedPresetTags = state.selectedPresetTags.includes(tag)
+        ? state.selectedPresetTags.filter(t => t !== tag)
+        : [...state.selectedPresetTags, tag];
       renderPresetTags();
     };
 
@@ -1192,23 +1072,49 @@
       const period = document.getElementById('periodInput').value;
       const priority = document.getElementById('priorityInput').value;
       const dueDate = document.getElementById('dueInput').value;
-      const customRaw = document.getElementById('customTagsInput').value;
-      const customTags = customRaw.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean);
+      const startTime = document.getElementById('startTimeInput').value;
+      const endTime = document.getElementById('endTimeInput').value;
+      const customTags = document.getElementById('customTagsInput').value.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean);
       const tags = Array.from(new Set([...state.selectedPresetTags, ...customTags]));
 
       if (id) {
         const target = state.tasks.find(t => t.id === id);
-        if (target) Object.assign(target, { title, notes, period, priority, dueDate, tags });
+        if (target) Object.assign(target, { title, notes, period, priority, dueDate, startTime, endTime, tags });
       } else {
         state.tasks.unshift({
           id: 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          title, notes, period, priority, dueDate, tags,
-          completed: false,
-          createdAt: Date.now()
+          title, notes, period, priority, dueDate, startTime, endTime, tags,
+          completed: false, createdAt: Date.now()
         });
       }
       saveTasks();
-      closeModal();
+      document.getElementById('taskModal').classList.remove('open');
+      render();
+    };
+
+    document.getElementById('routineForm').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editRoutineId').value;
+      const title = document.getElementById('rTitleInput').value.trim();
+      if (!title) return;
+      const notes = document.getElementById('rNotesInput').value.trim();
+      const startTime = document.getElementById('rStartTimeInput').value;
+      const endTime = document.getElementById('rEndTimeInput').value;
+      const period = document.getElementById('rPeriodInput').value;
+      const priority = document.getElementById('rPriorityInput').value;
+      const tags = Array.from(new Set(document.getElementById('rTagsInput').value.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean)));
+
+      if (id) {
+        const target = state.routines.find(x => x.id === id);
+        if (target) Object.assign(target, { title, notes, startTime, endTime, period, priority, tags });
+      } else {
+        state.routines.unshift({
+          id: 'r-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title, notes, startTime, endTime, period, priority, tags
+        });
+      }
+      saveRoutines();
+      document.getElementById('routineModal').classList.remove('open');
       render();
     };
 
@@ -1216,20 +1122,20 @@
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
     document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem(THEME_KEY, next);
     };
 
-    // Backup / Restore
+    // Backup / Restore (tasks + routines)
     const backupModal = document.getElementById('backupModal');
     document.getElementById('backupBtn').onclick = () => backupModal.classList.add('open');
     document.getElementById('closeBackupBtn').onclick = () => backupModal.classList.remove('open');
     backupModal.onclick = (e) => { if (e.target.id === 'backupModal') backupModal.classList.remove('open'); };
 
     document.getElementById('exportBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state.tasks, null, 2)], { type: 'application/json' });
+      const payload = { tasks: state.tasks, routines: state.routines };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `todo-backup-${toDateStr(new Date())}.json`;
@@ -1244,12 +1150,14 @@
         try {
           const data = JSON.parse(reader.result);
           if (Array.isArray(data)) {
-            state.tasks = data.map(t => ({ ...t, period: t.period || 'day', tags: Array.isArray(t.tags) ? t.tags : [] }));
-            saveTasks();
-            render();
-            backupModal.classList.remove('open');
-            alert('복원이 완료되었습니다.');
+            state.tasks = data;
+          } else if (data && typeof data === 'object') {
+            if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+            if (Array.isArray(data.routines)) state.routines = data.routines;
           }
+          saveTasks(); saveRoutines(); render();
+          backupModal.classList.remove('open');
+          alert('복원이 완료되었습니다.');
         } catch (err) {
           alert('올바른 JSON 백업 파일이 아닙니다.');
         }
@@ -1257,7 +1165,7 @@
       reader.readAsText(file);
     };
 
-    loadTasks();
+    loadData();
     render();
   </script>
 </body>
