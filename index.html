@@ -74,9 +74,9 @@
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* View Switcher */
+    /* View Switcher (2 tabs) */
     .view-switch {
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      display: grid; grid-template-columns: 1fr 1fr;
       background: var(--line); padding: 3px; border-radius: 12px; margin-bottom: 12px;
     }
     .view-btn {
@@ -85,57 +85,6 @@
       cursor: pointer; transition: 0.15s;
     }
     .view-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-
-    /* Period Tabs */
-    .period-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .period-tab {
-      flex: 1; text-align: center; padding: 8px 12px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--card); color: var(--sub);
-      font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .period-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    /* Progress Card */
-    .progress-card { background: var(--card); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
-    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .progress-label { font-size: 13px; color: var(--sub); font-weight: 600; }
-    .progress-stat { font-size: 13px; color: var(--sub); }
-    .progress-stat strong { font-size: 20px; color: var(--primary); margin-right: 4px; }
-    .badge-urgent { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--danger-soft); color: var(--danger); }
-    .bar-bg { height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
-
-    /* Search & Filter */
-    .search-wrap { position: relative; margin-bottom: 10px; }
-    .search-input {
-      width: 100%; padding: 11px 36px 11px 14px; border-radius: 12px;
-      border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 14px; outline: none;
-    }
-    .search-clear {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      border: none; background: var(--line); color: var(--text); width: 22px; height: 22px;
-      border-radius: 50%; font-size: 12px; cursor: pointer; display: none;
-    }
-    .chip-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; scrollbar-width: none; }
-    .chip-row::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--card); color: var(--sub);
-      font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { background: var(--text); color: var(--card); border-color: var(--text); }
-
-    .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-    .seg { display: inline-flex; background: var(--line); border-radius: 10px; padding: 2px; }
-    .seg button {
-      border: none; background: transparent; color: var(--sub);
-      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
-    }
-    .seg button.active { background: var(--card); color: var(--text); }
-    select.sort-select {
-      padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--card); color: var(--text); font-size: 12px; font-weight: 600;
-    }
 
     /* Calendar Card */
     .calendar-card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; }
@@ -178,18 +127,18 @@
     }
     .pending-head span { font-size: 13px; font-weight: 800; color: var(--sub); }
     .pending-card {
-      background: var(--card); border: 1px dashed var(--line); border-radius: 14px;
-      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 8px; opacity: 0.88;
+      background: var(--card); border: 1px dashed var(--line); border-radius: 12px;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px; opacity: 0.9;
     }
-    .pending-left { min-width: 0; flex: 1; }
-    .pending-title { font-size: 14px; font-weight: 700; color: var(--sub); }
-    .pending-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .pending-left { min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; }
+    .pending-title { font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pending-sub { font-size: 11px; color: var(--purple); font-weight: 600; flex: 0 0 auto; }
     .plus-activate-btn {
-      width: 34px; height: 34px; border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
       border: 1px solid var(--line); background: var(--bg); color: var(--text);
-      font-size: 20px; font-weight: 500; display: inline-flex; align-items: center;
-      justify-content: center; cursor: pointer; flex: 0 0 34px;
+      font-size: 17px; font-weight: 500; display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; flex: 0 0 28px;
     }
     .plus-activate-btn:active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
@@ -200,36 +149,41 @@
     }
 
     /* Task Cards */
-    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
     .task-card {
-      background: var(--card); border-radius: 16px; padding: 13px 14px;
-      box-shadow: var(--shadow); display: flex; align-items: flex-start; gap: 12px;
+      background: var(--card); border-radius: 14px; padding: 12px 14px;
+      box-shadow: var(--shadow); display: flex; align-items: flex-start; gap: 10px;
+    }
+    .task-card.compact {
+      padding: 8px 11px; border-radius: 12px; align-items: center; gap: 8px;
     }
     .task-card.done { opacity: 0.62; }
     .check-btn {
-      flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
-      border: 2px solid var(--sub); background: transparent; color: #fff; font-size: 13px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 2px;
+      flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--sub); background: transparent; color: #fff; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 1px;
     }
+    .task-card.compact .check-btn { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 0; font-size: 11px; }
     .task-card.done .check-btn { background: var(--primary); border-color: var(--primary); }
     .task-body { flex: 1; min-width: 0; cursor: pointer; }
-    .task-title { font-size: 15px; font-weight: 700; line-height: 1.35; word-break: break-word; }
+    .task-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; word-break: break-word; }
+    .task-card.compact .task-title { font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-card.done .task-title { text-decoration: line-through; color: var(--sub); }
-    .task-notes { font-size: 13px; color: var(--sub); margin-top: 4px; line-height: 1.4; word-break: break-word; }
-    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .task-notes { font-size: 12.5px; color: var(--sub); margin-top: 3px; line-height: 1.35; word-break: break-word; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--bg); color: var(--sub); }
     .badge.p-high { background: var(--danger-soft); color: var(--danger); }
     .badge.p-medium { background: rgba(255, 149, 0, 0.14); color: var(--warn); }
     .badge.p-low { background: rgba(52, 199, 89, 0.14); color: var(--ok); }
-    .badge.due-overdue { background: var(--danger); color: #fff; }
-    .badge.due-today { background: var(--primary-soft); color: var(--primary); }
-    .badge.time { background: var(--purple-soft); color: var(--purple); }
+    .badge.time { background: var(--purple-soft); color: var(--purple); font-size: 10.5px; padding: 2px 6px; border-radius: 6px; }
     .badge.repeat { background: var(--primary-soft); color: var(--primary); }
-    .card-right-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .del-btn { border: none; background: transparent; color: var(--sub); font-size: 16px; padding: 4px; cursor: pointer; }
+    .compact-meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .card-right-actions { display: flex; align-items: center; gap: 4px; }
+    .routine-card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .del-btn { border: none; background: transparent; color: var(--sub); font-size: 14px; padding: 3px; cursor: pointer; line-height: 1; }
     .deact-btn {
       border: none; background: var(--purple-soft); color: var(--purple);
-      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+      font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 6px; cursor: pointer; white-space: nowrap;
     }
     .apply-btn {
       border: none; background: var(--primary-soft); color: var(--primary);
@@ -240,7 +194,7 @@
       font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
 
-    .empty-box { background: var(--card); border-radius: 16px; padding: 26px 16px; text-align: center; color: var(--sub); font-size: 14px; }
+    .empty-box { background: var(--card); border-radius: 14px; padding: 20px 14px; text-align: center; color: var(--sub); font-size: 13px; }
 
     /* FAB */
     .fab {
@@ -313,54 +267,12 @@
     </div>
 
     <div class="view-switch">
-      <button class="view-btn active" id="viewListBtn">리스트</button>
-      <button class="view-btn" id="viewCalBtn">달력</button>
+      <button class="view-btn active" id="viewCalBtn">달력</button>
       <button class="view-btn" id="viewRoutineBtn">루틴</button>
     </div>
 
-    <!-- LIST VIEW (활성화된 일정만: 하루 / 7일 이내) -->
-    <div id="listView">
-      <div class="period-tabs" id="periodTabs">
-        <button class="period-tab active" data-period="day">하루 (오늘)</button>
-        <button class="period-tab" data-period="week">일주일 (7일 이내)</button>
-      </div>
-
-      <div class="progress-card">
-        <div class="progress-top">
-          <span class="progress-label" id="progressLabel">오늘 완료 진행률</span>
-          <span class="badge-urgent hidden" id="urgentBadge"></span>
-        </div>
-        <div class="progress-top">
-          <span class="progress-stat"><strong id="progressPct">0%</strong> <span id="progressCount">0 / 0 완료</span></span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
-      </div>
-
-      <div class="search-wrap">
-        <input type="text" id="searchInput" class="search-input" placeholder="제목, 메모, 태그 검색..." />
-        <button class="search-clear" id="searchClear">✕</button>
-      </div>
-
-      <div class="chip-row" id="tagFilterRow"></div>
-
-      <div class="filter-bar">
-        <div class="seg" id="statusSeg">
-          <button data-status="all" class="active">전체</button>
-          <button data-status="active">진행 중</button>
-          <button data-status="done">완료됨</button>
-        </div>
-        <select id="sortSelect" class="sort-select">
-          <option value="due">날짜·시간순</option>
-          <option value="priority">우선순위순</option>
-          <option value="created">최신순</option>
-        </select>
-      </div>
-
-      <div class="task-list" id="taskList"></div>
-    </div>
-
     <!-- CALENDAR VIEW -->
-    <div id="calendarView" class="hidden">
+    <div id="calendarView">
       <div class="calendar-card">
         <div class="cal-header">
           <div class="cal-title" id="calTitle"></div>
@@ -606,12 +518,7 @@
     let state = {
       tasks: [],
       routines: [],
-      view: 'list',
-      period: 'day',
-      tag: 'all',
-      status: 'all',
-      sort: 'due',
-      search: '',
+      view: 'calendar',
       selectedPresetTags: [],
       selectedWeekdays: [],
       calYear: new Date().getFullYear(),
@@ -639,7 +546,7 @@
 
     function formatTimeRange(start, end) {
       if (start && end) return `${start} ~ ${end}`;
-      if (start) return `${start} 시작`;
+      if (start) return `${start}`;
       if (end) return `~ ${end}`;
       return '';
     }
@@ -696,116 +603,22 @@
       }[m]));
     }
 
-    function getDueBadge(task) {
-      if (!task.dueDate) return null;
-      const today = toDateStr(new Date());
-      if (task.completed) return { text: task.dueDate.slice(5), cls: '' };
-      if (task.dueDate < today) return { text: `지남 ${task.dueDate.slice(5)}`, cls: 'due-overdue' };
-      if (task.dueDate === today) return { text: '오늘', cls: 'due-today' };
-      return { text: task.dueDate.slice(5), cls: '' };
-    }
-
-    function renderTaskCard(task, showDeactivate = false) {
-      const due = getDueBadge(task);
+    function renderCompactCalendarCard(task) {
       const timeText = formatTimeRange(task.startTime, task.endTime);
-      const tagsHtml = (task.tags || []).map(tag => `<span class="badge">#${escapeHtml(tag)}</span>`).join('');
       const isRoutineTask = Boolean(task.routineId);
       return `
-        <div class="task-card ${task.completed ? 'done' : ''}" data-id="${task.id}">
+        <div class="task-card compact ${task.completed ? 'done' : ''}" data-id="${task.id}">
           <button class="check-btn" data-action="toggle">${task.completed ? '✓' : ''}</button>
           <div class="task-body" data-action="edit">
             <div class="task-title">${escapeHtml(task.title)}</div>
-            ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
-            <div class="badges">
-              <span class="badge p-${task.priority}">${PRIORITY_LABELS[task.priority] || '중간'}</span>
-              ${due ? `<span class="badge ${due.cls}">${due.text}</span>` : ''}
-              ${timeText ? `<span class="badge time">🕒 ${timeText}</span>` : ''}
-              ${isRoutineTask ? `<span class="badge repeat">🔁 루틴</span>` : ''}
-              ${tagsHtml}
-            </div>
+            ${timeText ? `<div class="compact-meta"><span class="badge time">🕒 ${timeText}</span></div>` : ''}
           </div>
           <div class="card-right-actions">
-            ${(showDeactivate && isRoutineTask) ? `<button class="deact-btn" data-action="deactivate" title="대기열로 되돌리기">대기↩</button>` : ''}
+            ${isRoutineTask ? `<button class="deact-btn" data-action="deactivate" title="대기열로 되돌리기">대기↩</button>` : ''}
             <button class="del-btn" data-action="delete" title="삭제">🗑</button>
           </div>
         </div>
       `;
-    }
-
-    function getActiveTasksForListPeriod() {
-      const today = toDateStr(new Date());
-      const weekEnd = addDays(today, 6);
-
-      return state.tasks.filter(t => {
-        if (!t.active) return false;
-        if (!t.dueDate) return true;
-        if (state.period === 'day') {
-          return t.dueDate === today || (!t.completed && t.dueDate < today);
-        }
-        return (t.dueDate >= today && t.dueDate <= weekEnd) || (!t.completed && t.dueDate < today);
-      });
-    }
-
-    function renderTagFilters(baseTasks) {
-      const allTags = new Set();
-      baseTasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
-      const row = document.getElementById('tagFilterRow');
-      const chips = [`<button class="chip ${state.tag === 'all' ? 'active' : ''}" data-tag="all">전체 태그</button>`];
-      Array.from(allTags).sort().forEach(tag => {
-        chips.push(`<button class="chip ${state.tag === tag ? 'active' : ''}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`);
-      });
-      row.innerHTML = chips.join('');
-    }
-
-    function renderListView() {
-      const periodTasks = getActiveTasksForListPeriod();
-      const today = toDateStr(new Date());
-
-      const total = periodTasks.length;
-      const done = periodTasks.filter(t => t.completed).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      const urgent = periodTasks.filter(t => !t.completed && t.dueDate && t.dueDate <= today).length;
-
-      document.getElementById('progressLabel').textContent = state.period === 'day' ? '오늘 완료 진행률' : '오늘 ~ 7일 이내 진행률';
-      document.getElementById('progressPct').textContent = `${pct}%`;
-      document.getElementById('progressCount').textContent = `${done} / ${total} 완료`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-
-      const urgentBadge = document.getElementById('urgentBadge');
-      if (urgent > 0) {
-        urgentBadge.textContent = `임박/지남 ${urgent}`;
-        urgentBadge.classList.remove('hidden');
-      } else {
-        urgentBadge.classList.add('hidden');
-      }
-
-      renderTagFilters(periodTasks);
-
-      let filtered = periodTasks.filter(t => {
-        if (state.status === 'active' && t.completed) return false;
-        if (state.status === 'done' && !t.completed) return false;
-        if (state.tag !== 'all' && !(t.tags || []).includes(state.tag)) return false;
-        if (state.search) {
-          const q = state.search.toLowerCase();
-          const hay = `${t.title} ${t.notes || ''} ${(t.tags || []).join(' ')}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      filtered.sort((a, b) => {
-        if (a.completed !== b.completed) return a.completed ? 1 : -1;
-        if (state.sort === 'priority') return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
-        if (state.sort === 'created') return (b.createdAt || 0) - (a.createdAt || 0);
-        const ad = `${a.dueDate || '9999-99-99'} ${a.startTime || '99:99'}`;
-        const bd = `${b.dueDate || '9999-99-99'} ${b.startTime || '99:99'}`;
-        return ad.localeCompare(bd);
-      });
-
-      const listEl = document.getElementById('taskList');
-      listEl.innerHTML = filtered.length
-        ? filtered.map(t => renderTaskCard(t, false)).join('')
-        : `<div class="empty-box">${state.period === 'day' ? '오늘' : '7일 이내'} 활성화된 할 일이 없습니다. 달력 탭에서 대기열 루틴을 +로 추가해 보세요.</div>`;
     }
 
     function renderCalendarView() {
@@ -864,7 +677,7 @@
       });
 
       document.getElementById('calTaskList').innerHTML = dayActive.length
-        ? dayActive.map(t => renderTaskCard(t, true)).join('')
+        ? dayActive.map(renderCompactCalendarCard).join('')
         : `<div class="empty-box">활성화된 일정이 없습니다. 아래 대기열 루틴의 + 버튼으로 추가해 보세요.</div>`;
 
       const dayPending = (pendingByDate[selectedDate] || []).sort((a, b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'));
@@ -877,13 +690,13 @@
               <div class="pending-card" data-pending-id="${p.id}">
                 <div class="pending-left">
                   <div class="pending-title">${escapeHtml(p.title)}</div>
-                  <div class="pending-sub">${timeText ? `🕒 ${timeText} · ` : ''}대기열</div>
+                  ${timeText ? `<div class="pending-sub">${timeText}</div>` : ''}
                 </div>
                 <button class="plus-activate-btn" data-activate-id="${p.id}" title="일정에 추가">+</button>
               </div>
             `;
           }).join('')
-        : `<div class="empty-box" style="padding:16px;">이 날짜에 대기 중인 루틴이 없습니다.</div>`;
+        : `<div class="empty-box" style="padding:12px;">이 날짜에 대기 중인 루틴이 없습니다.</div>`;
     }
 
     function renderRoutineView() {
@@ -911,7 +724,7 @@
                 ${tagsHtml}
               </div>
             </div>
-            <div class="card-right-actions">
+            <div class="routine-card-actions">
               <button class="apply-btn" data-raction="apply">날짜 추가</button>
               <button class="danger-btn" data-raction="bulkDelete">일괄 삭제</button>
             </div>
@@ -922,16 +735,13 @@
 
     function render() {
       document.getElementById('todayText').textContent = formatTodayHeader();
-      document.getElementById('listView').classList.toggle('hidden', state.view !== 'list');
       document.getElementById('calendarView').classList.toggle('hidden', state.view !== 'calendar');
       document.getElementById('routineView').classList.toggle('hidden', state.view !== 'routine');
 
-      document.getElementById('viewListBtn').classList.toggle('active', state.view === 'list');
       document.getElementById('viewCalBtn').classList.toggle('active', state.view === 'calendar');
       document.getElementById('viewRoutineBtn').classList.toggle('active', state.view === 'routine');
 
-      if (state.view === 'list') renderListView();
-      else if (state.view === 'calendar') renderCalendarView();
+      if (state.view === 'calendar') renderCalendarView();
       else renderRoutineView();
     }
 
@@ -1027,7 +837,7 @@
         document.getElementById('titleInput').value = '';
         document.getElementById('notesInput').value = '';
         document.getElementById('priorityInput').value = 'medium';
-        document.getElementById('dueInput').value = defaultDate || (state.view === 'calendar' ? state.selectedDate : toDateStr(new Date()));
+        document.getElementById('dueInput').value = defaultDate || state.selectedDate || toDateStr(new Date());
         document.getElementById('startTimeInput').value = '';
         document.getElementById('endTimeInput').value = '';
         state.selectedPresetTags = [];
@@ -1124,41 +934,9 @@
       render();
     };
 
-    document.getElementById('viewListBtn').onclick = () => { state.view = 'list'; render(); };
     document.getElementById('viewCalBtn').onclick = () => { state.view = 'calendar'; render(); };
     document.getElementById('viewRoutineBtn').onclick = () => { state.view = 'routine'; render(); };
 
-    document.getElementById('periodTabs').onclick = (e) => {
-      const btn = e.target.closest('.period-tab');
-      if (!btn) return;
-      state.period = btn.dataset.period;
-      document.querySelectorAll('.period-tab').forEach(b => b.classList.toggle('active', b === btn));
-      render();
-    };
-    document.getElementById('tagFilterRow').onclick = (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      state.tag = chip.dataset.tag; render();
-    };
-    document.getElementById('statusSeg').onclick = (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      state.status = btn.dataset.status;
-      document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('active', b === btn));
-      render();
-    };
-    document.getElementById('sortSelect').onchange = (e) => { state.sort = e.target.value; render(); };
-
-    const searchInput = document.getElementById('searchInput');
-    const searchClear = document.getElementById('searchClear');
-    searchInput.oninput = (e) => {
-      state.search = e.target.value.trim();
-      searchClear.style.display = state.search ? 'block' : 'none';
-      render();
-    };
-    searchClear.onclick = () => { searchInput.value = ''; state.search = ''; searchClear.style.display = 'none'; render(); };
-
-    document.getElementById('taskList').onclick = handleTaskAction;
     document.getElementById('calTaskList').onclick = handleTaskAction;
 
     document.getElementById('pendingRoutineList').onclick = (e) => {
