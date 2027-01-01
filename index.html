@@ -329,4 +329,936 @@
       color: var(--sub);
       padding-bottom: 6px;
     }
-    .
+    .cal-weekdays div:first-child { color: var(--danger); }
+    .cal-weekdays div:last-child { color: var(--primary); }
+    .cal-day {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      gap: 3px;
+    }
+    .cal-day.other-month { color: var(--sub); opacity: 0.4; }
+    .cal-day.today { border-color: var(--primary); color: var(--primary); }
+    .cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+    }
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      height: 5px;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .cal-dot.high { background: var(--danger); }
+    .cal-dot.done { background: var(--ok); }
+    .cal-day.selected .cal-dot { background: #fff; }
+    .cal-selected-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 2px 8px;
+    }
+    .cal-selected-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .cal-add-btn {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Task Cards */
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .task-card.done { opacity: 0.62; }
+    .check-btn {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--sub);
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .task-card.done .check-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .task-body { flex: 1; min-width: 0; cursor: pointer; }
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .task-card.done .task-title { text-decoration: line-through; color: var(--sub); }
+    .task-notes {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 4px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--sub);
+    }
+    .badge.p-high { background: rgba(255, 59, 48, 0.14); color: var(--danger); }
+    .badge.p-medium { background: rgba(255, 149, 0, 0.14); color: var(--warn); }
+    .badge.p-low { background: rgba(52, 199, 89, 0.14); color: var(--ok); }
+    .badge.due-overdue { background: var(--danger); color: #fff; }
+    .badge.due-today { background: var(--primary-soft); color: var(--primary); }
+    .badge.period { background: rgba(142, 142, 147, 0.16); color: var(--text); }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-size: 16px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .empty-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 400;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 68px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preset-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .preset-tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-tag.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 13px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="title-wrap">
+        <h1>나의 할 일</h1>
+        <p id="todayText"></p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeBtn" title="테마 전환">🌓</button>
+        <button class="icon-btn" id="backupBtn" title="백업/복원">⇅</button>
+      </div>
+    </div>
+
+    <div class="view-switch">
+      <button class="view-btn active" id="viewListBtn">리스트 보기</button>
+      <button class="view-btn" id="viewCalBtn">달력 보기</button>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="listView">
+      <div class="period-tabs" id="periodTabs">
+        <button class="period-tab active" data-period="all">전체</button>
+        <button class="period-tab" data-period="day">하루</button>
+        <button class="period-tab" data-period="week">일주일</button>
+        <button class="period-tab" data-period="month">한달</button>
+        <button class="period-tab" data-period="year">1년</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label" id="progressLabel">전체 완료 진행률</span>
+          <span class="badge-urgent hidden" id="urgentBadge"></span>
+        </div>
+        <div class="progress-top">
+          <span class="progress-stat"><strong id="progressPct">0%</strong> <span id="progressCount">0 / 0 완료</span></span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="제목, 메모, 태그 검색..." />
+        <button class="search-clear" id="searchClear">✕</button>
+      </div>
+
+      <div class="chip-row" id="tagFilterRow"></div>
+
+      <div class="filter-bar">
+        <div class="seg" id="statusSeg">
+          <button data-status="all" class="active">전체</button>
+          <button data-status="active">진행 중</button>
+          <button data-status="done">완료됨</button>
+        </div>
+        <select id="sortSelect" class="sort-select">
+          <option value="due">마감일순</option>
+          <option value="priority">우선순위순</option>
+          <option value="created">최신순</option>
+        </select>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <!-- CALENDAR VIEW -->
+    <div id="calendarView" class="hidden">
+      <div class="calendar-card">
+        <div class="cal-header">
+          <div class="cal-title" id="calTitle"></div>
+          <div class="cal-nav">
+            <button id="calPrevBtn">‹</button>
+            <button id="calTodayBtn">오늘</button>
+            <button id="calNextBtn">›</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="cal-selected-head">
+        <h3 id="calSelectedTitle"></h3>
+        <button class="cal-add-btn" id="calQuickAddBtn">+ 이 날짜에 추가</button>
+      </div>
+      <div class="task-list" id="calTaskList"></div>
+    </div>
+  </div>
+
+  <button class="fab" id="fabBtn" title="새 할 일 추가">+</button>
+
+  <!-- Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="modalTitle">새 할 일</h2>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label>할 일 제목 *</label>
+          <input type="text" id="titleInput" required placeholder="예: 장보기, 보고서 작성" />
+        </div>
+        <div class="field">
+          <label>메모</label>
+          <textarea id="notesInput" placeholder="상세 내용을 입력하세요"></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>기간 구분</label>
+            <select id="periodInput">
+              <option value="day">하루</option>
+              <option value="week">일주일</option>
+              <option value="month">한달</option>
+              <option value="year">1년</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>우선순위</label>
+            <select id="priorityInput">
+              <option value="high">높음</option>
+              <option value="medium" selected>중간</option>
+              <option value="low">낮음</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>마감일 (달력에 표시됩니다)</label>
+          <input type="date" id="dueInput" />
+        </div>
+        <div class="field">
+          <label>태그</label>
+          <div class="preset-tags" id="presetTags"></div>
+          <input type="text" id="customTagsInput" placeholder="직접 입력 (쉼표로 구분: 예: 가족, 여행)" />
+        </div>
+        <button type="submit" class="btn-primary" id="saveTaskBtn">저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>데이터 백업 / 복원</h2>
+        <button class="icon-btn" id="closeBackupBtn">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--sub); margin:0 0 14px; line-height:1.5;">
+        현재 데이터는 이 기기 브라우저에만 저장됩니다. 기기 변경이나 캐시 삭제 전에 JSON 파일로 백업해 두세요.
+      </p>
+      <button class="btn-secondary" id="exportBtn">JSON 파일로 백업(내보내기)</button>
+      <button class="btn-secondary" id="importTriggerBtn">JSON 파일 불러오기(복원)</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" />
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'todo_mobile_app_v2';
+    const THEME_KEY = 'todo_mobile_theme';
+    const PRESET_TAGS = ['업무', '개인', '쇼핑', '운동', '공부'];
+    const PERIOD_LABELS = { all: '전체', day: '하루', week: '일주일', month: '한달', year: '1년' };
+    const PRIORITY_LABELS = { high: '높음', medium: '중간', low: '낮음' };
+    const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
+
+    let state = {
+      tasks: [],
+      view: 'list',
+      period: 'all',
+      tag: 'all',
+      status: 'all',
+      sort: 'due',
+      search: '',
+      selectedPresetTags: [],
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      selectedDate: toDateStr(new Date())
+    };
+
+    function toDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatTodayHeader() {
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+    }
+
+    function loadTasks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('todo_mobile_app_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.tasks = parsed.map(t => ({
+              ...t,
+              period: t.period || 'day',
+              tags: Array.isArray(t.tags) ? t.tags : []
+            }));
+            return;
+          }
+        }
+      } catch (e) {}
+
+      const today = toDateStr(new Date());
+      state.tasks = [
+        {
+          id: 'sample-1',
+          title: '달력 보기에서 날짜별 일정 확인하기',
+          notes: '상단의 [달력 보기] 버튼을 눌러 날짜를 선택해 보세요.',
+          period: 'day',
+          priority: 'high',
+          dueDate: today,
+          tags: ['개인'],
+          completed: false,
+          createdAt: Date.now()
+        },
+        {
+          id: 'sample-2',
+          title: '이번 주 장보기 목록 정리',
+          notes: '우측 아래 + 버튼으로 기간(일주일/한달/1년)을 골라 추가할 수 있습니다.',
+          period: 'week',
+          priority: 'medium',
+          dueDate: today,
+          tags: ['쇼핑'],
+          completed: false,
+          createdAt: Date.now() - 1000
+        }
+      ];
+      saveTasks();
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+    }
+
+    function getDueBadge(task) {
+      if (!task.dueDate) return null;
+      const today = toDateStr(new Date());
+      if (task.completed) return { text: task.dueDate, cls: '' };
+      if (task.dueDate < today) return { text: `지남 ${task.dueDate.slice(5)}`, cls: 'due-overdue' };
+      if (task.dueDate === today) return { text: '오늘 마감', cls: 'due-today' };
+      return { text: task.dueDate.slice(5), cls: '' };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderTaskCard(task) {
+      const due = getDueBadge(task);
+      const tagsHtml = (task.tags || []).map(tag => `<span class="badge">#${escapeHtml(tag)}</span>`).join('');
+      return `
+        <div class="task-card ${task.completed ? 'done' : ''}" data-id="${task.id}">
+          <button class="check-btn" data-action="toggle">${task.completed ? '✓' : ''}</button>
+          <div class="task-body" data-action="edit">
+            <div class="task-title">${escapeHtml(task.title)}</div>
+            ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
+            <div class="badges">
+              <span class="badge period">${PERIOD_LABELS[task.period] || '하루'}</span>
+              <span class="badge p-${task.priority}">${PRIORITY_LABELS[task.priority] || '중간'}</span>
+              ${due ? `<span class="badge ${due.cls}">${due.text}</span>` : ''}
+              ${tagsHtml}
+            </div>
+          </div>
+          <button class="del-btn" data-action="delete" title="삭제">🗑</button>
+        </div>
+      `;
+    }
+
+    function renderTagFilters() {
+      const allTags = new Set();
+      state.tasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
+      const row = document.getElementById('tagFilterRow');
+      const chips = [`<button class="chip ${state.tag === 'all' ? 'active' : ''}" data-tag="all">전체 태그</button>`];
+      Array.from(allTags).sort().forEach(tag => {
+        chips.push(`<button class="chip ${state.tag === tag ? 'active' : ''}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`);
+      });
+      row.innerHTML = chips.join('');
+    }
+
+    function renderListView() {
+      const periodTasks = state.period === 'all'
+        ? state.tasks
+        : state.tasks.filter(t => (t.period || 'day') === state.period);
+
+      const total = periodTasks.length;
+      const done = periodTasks.filter(t => t.completed).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const today = toDateStr(new Date());
+      const urgent = periodTasks.filter(t => !t.completed && t.dueDate && t.dueDate <= today).length;
+
+      document.getElementById('progressLabel').textContent = `${PERIOD_LABELS[state.period]} 완료 진행률`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressCount').textContent = `${done} / ${total} 완료`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const urgentBadge = document.getElementById('urgentBadge');
+      if (urgent > 0) {
+        urgentBadge.textContent = `임박/지남 ${urgent}`;
+        urgentBadge.classList.remove('hidden');
+      } else {
+        urgentBadge.classList.add('hidden');
+      }
+
+      renderTagFilters();
+
+      let filtered = periodTasks.filter(t => {
+        if (state.status === 'active' && t.completed) return false;
+        if (state.status === 'done' && !t.completed) return false;
+        if (state.tag !== 'all' && !(t.tags || []).includes(state.tag)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          const hay = `${t.title} ${t.notes || ''} ${(t.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (state.sort === 'priority') {
+          return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
+        }
+        if (state.sort === 'created') {
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        }
+        const ad = a.dueDate || '9999-99-99';
+        const bd = b.dueDate || '9999-99-99';
+        return ad.localeCompare(bd);
+      });
+
+      const listEl = document.getElementById('taskList');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="empty-box">
+            표시할 할 일이 없습니다.
+            ${(state.search || state.tag !== 'all' || state.status !== 'all')
+              ? '<div><button class="reset-btn" id="resetFilterBtn">필터 초기화</button></div>'
+              : ''}
+          </div>
+        `;
+        const rb = document.getElementById('resetFilterBtn');
+        if (rb) {
+          rb.onclick = () => {
+            state.search = '';
+            state.tag = 'all';
+            state.status = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').style.display = 'none';
+            document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
+            render();
+          };
+        }
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(renderTaskCard).join('');
+    }
+
+    function renderCalendarView() {
+      const { calYear, calMonth, selectedDate } = state;
+      document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startWeekday = firstDay.getDay();
+      const startDate = new Date(calYear, calMonth, 1 - startWeekday);
+      const todayStr = toDateStr(new Date());
+
+      const byDate = {};
+      state.tasks.forEach(t => {
+        if (!t.dueDate) return;
+        if (!byDate[t.dueDate]) byDate[t.dueDate] = [];
+        byDate[t.dueDate].push(t);
+      });
+
+      const cells = [];
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+        const dStr = toDateStr(d);
+        const isOther = d.getMonth() !== calMonth;
+        const isToday = dStr === todayStr;
+        const isSelected = dStr === selectedDate;
+        const tasksOnDay = byDate[dStr] || [];
+        const dots = tasksOnDay.slice(0, 3).map(t => {
+          const cls = t.completed ? 'done' : (t.priority === 'high' ? 'high' : '');
+          return `<span class="cal-dot ${cls}"></span>`;
+        }).join('');
+
+        cells.push(`
+          <div class="cal-day ${isOther ? 'other-month' : ''} ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dStr}">
+            <span>${d.getDate()}</span>
+            <div class="cal-dots">${dots}</div>
+          </div>
+        `);
+      }
+      document.getElementById('calGrid').innerHTML = cells.join('');
+
+      const sel = new Date(selectedDate + 'T00:00:00');
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      document.getElementById('calSelectedTitle').textContent =
+        `${sel.getMonth() + 1}월 ${sel.getDate()}일 (${days[sel.getDay()]}) 일정`;
+
+      const dayTasks = (byDate[selectedDate] || []).sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1);
+      });
+
+      const calList = document.getElementById('calTaskList');
+      if (!dayTasks.length) {
+        calList.innerHTML = `<div class="empty-box">선택한 날짜에 등록된 할 일이 없습니다.</div>`;
+      } else {
+        calList.innerHTML = dayTasks.map(renderTaskCard).join('');
+      }
+    }
+
+    function render() {
+      document.getElementById('todayText').textContent = formatTodayHeader();
+      const isList = state.view === 'list';
+      document.getElementById('listView').classList.toggle('hidden', !isList);
+      document.getElementById('calendarView').classList.toggle('hidden', isList);
+      document.getElementById('viewListBtn').classList.toggle('active', isList);
+      document.getElementById('viewCalBtn').classList.toggle('active', !isList);
+
+      if (isList) renderListView();
+      else renderCalendarView();
+    }
+
+    function renderPresetTags() {
+      const wrap = document.getElementById('presetTags');
+      wrap.innerHTML = PRESET_TAGS.map(tag => `
+        <button type="button" class="preset-tag ${state.selectedPresetTags.includes(tag) ? 'active' : ''}" data-preset="${tag}">
+          #${tag}
+        </button>
+      `).join('');
+    }
+
+    function openModal(task = null, defaultDate = null) {
+      document.getElementById('taskModal').classList.add('open');
+      if (task) {
+        document.getElementById('modalTitle').textContent = '할 일 수정';
+        document.getElementById('editId').value = task.id;
+        document.getElementById('titleInput').value = task.title;
+        document.getElementById('notesInput').value = task.notes || '';
+        document.getElementById('periodInput').value = task.period || 'day';
+        document.getElementById('priorityInput').value = task.priority || 'medium';
+        document.getElementById('dueInput').value = task.dueDate || '';
+        state.selectedPresetTags = (task.tags || []).filter(t => PRESET_TAGS.includes(t));
+        const custom = (task.tags || []).filter(t => !PRESET_TAGS.includes(t));
+        document.getElementById('customTagsInput').value = custom.join(', ');
+      } else {
+        document.getElementById('modalTitle').textContent = '새 할 일';
+        document.getElementById('editId').value = '';
+        document.getElementById('titleInput').value = '';
+        document.getElementById('notesInput').value = '';
+        document.getElementById('periodInput').value = state.period === 'all' ? 'day' : state.period;
+        document.getElementById('priorityInput').value = 'medium';
+        document.getElementById('dueInput').value = defaultDate || (state.view === 'calendar' ? state.selectedDate : toDateStr(new Date()));
+        state.selectedPresetTags = [];
+        document.getElementById('customTagsInput').value = '';
+      }
+      renderPresetTags();
+    }
+
+    function closeModal() {
+      document.getElementById('taskModal').classList.remove('open');
+    }
+
+    function handleTaskAction(e) {
+      const card = e.target.closest('.task-card');
+      if (!card) return;
+      const actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+      const id = card.dataset.id;
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+
+      const action = actionEl.dataset.action;
+      if (action === 'toggle') {
+        task.completed = !task.completed;
+        saveTasks();
+        render();
+      } else if (action === 'delete') {
+        if (confirm('이 할 일을 삭제할까요?')) {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          saveTasks();
+          render();
+        }
+      } else if (action === 'edit') {
+        openModal(task);
+      }
+    }
+
+    // Event bindings
+    document.getElementById('viewListBtn').onclick = () => { state.view = 'list'; render(); };
+    document.getElementById('viewCalBtn').onclick = () => { state.view = 'calendar'; render(); };
+
+    document.getElementById('periodTabs').onclick = (e) => {
+      const btn = e.target.closest('.period-tab');
+      if (!btn) return;
+      state.period = btn.dataset.period;
+      document.querySelectorAll('.period-tab').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    };
+
+    document.getElementById('tagFilterRow').onclick = (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.tag = chip.dataset.tag;
+      render();
+    };
+
+    document.getElementById('statusSeg').onclick = (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      state.status = btn.dataset.status;
+      document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    };
+
+    document.getElementById('sortSelect').onchange = (e) => { state.sort = e.target.value; render(); };
+
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    searchInput.oninput = (e) => {
+      state.search = e.target.value.trim();
+      searchClear.style.display = state.search ? 'block' : 'none';
+      render();
+    };
+    searchClear.onclick = () => {
+      searchInput.value = '';
+      state.search = '';
+      searchClear.style.display = 'none';
+      render();
+    };
+
+    document.getElementById('taskList').onclick = handleTaskAction;
+    document.getElementById('calTaskList').onclick = handleTaskAction;
+
+    document.getElementById('calPrevBtn').onclick = () => {
+      state.calMonth -= 1;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
+      renderCalendarView();
+    };
+    document.getElementById('calNextBtn').onclick = () => {
+      state.calMonth += 1;
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; }
+      renderCalendarView();
+    };
+    document.getElementById('calTodayBtn').onclick = () => {
+      const now = new Date();
+      state.calYear = now.getFullYear();
+      state.calMonth = now.getMonth();
+      state.selectedDate = toDateStr(now);
+      renderCalendarView();
+    };
+    document.getElementById('calGrid').onclick = (e) => {
+      const cell = e.target.closest('.cal-day');
+      if (!cell) return;
+      state.selectedDate = cell.dataset.date;
+      const d = new Date(state.selectedDate + 'T00:00:00');
+      state.calYear = d.getFullYear();
+      state.calMonth = d.getMonth();
+      renderCalendarView();
+    };
+    document.getElementById('calQuickAddBtn').onclick = () => openModal(null, state.selectedDate);
+
+    document.getElementById('fabBtn').onclick = () => openModal();
+    document.getElementById('closeModalBtn').onclick = closeModal;
+    document.getElementById('taskModal').onclick = (e) => {
+      if (e.target.id === 'taskModal') closeModal();
+    };
+
+    document.getElementById('presetTags').onclick = (e) => {
+      const btn = e.target.closest('.preset-tag');
+      if (!btn) return;
+      const tag = btn.dataset.preset;
+      if (state.selectedPresetTags.includes(tag)) {
+        state.selectedPresetTags = state.selectedPresetTags.filter(t => t !== tag);
+      } else {
+        state.selectedPresetTags.push(tag);
+      }
+      renderPresetTags();
+    };
+
+    document.getElementById('taskForm').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('titleInput').value.trim();
+      if (!title) return;
+      const notes = document.getElementById('notesInput').value.trim();
+      const period = document.getElementById('periodInput').value;
+      const priority = document.getElementById('priorityInput').value;
+      const dueDate = document.getElementById('dueInput').value;
+      const customRaw = document.getElementById('customTagsInput').value;
+      const customTags = customRaw.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean);
+      const tags = Array.from(new Set([...state.selectedPresetTags, ...customTags]));
+
+      if (id) {
+        const target = state.tasks.find(t => t.id === id);
+        if (target) Object.assign(target, { title, notes, period, priority, dueDate, tags });
+      } else {
+        state.tasks.unshift({
+          id: 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title, notes, period, priority, dueDate, tags,
+          completed: false,
+          createdAt: Date.now()
+        });
+      }
+      saveTasks();
+      closeModal();
+      render();
+    };
+
+    // Theme
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeBtn').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+    };
+
+    // Backup / Restore
+    const backupModal = document.getElementById('backupModal');
+    document.getElementById('backupBtn').onclick = () => backupModal.classList.add('open');
+    document.getElementById('closeBackupBtn').onclick = () => backupModal.classList.remove('open');
+    backupModal.onclick = (e) => { if (e.target.id === 'backupModal') backupModal.classList.remove('open'); };
+
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state.tasks, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `todo-backup-${toDateStr(new Date())}.json`;
+      a.click();
+    };
+    document.getElementById('importTriggerBtn').onclick = () => document.getElementById('importFile').click();
+    document.getElementById('importFile').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            state.tasks = data.map(t => ({ ...t, period: t.period || 'day', tags: Array.isArray(t.tags) ? t.tags : [] }));
+            saveTasks();
+            render();
+            backupModal.classList.remove('open');
+            alert('복원이 완료되었습니다.');
+          }
+        } catch (err) {
+          alert('올바른 JSON 백업 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    loadTasks();
+    render();
+  </script>
+</body>
+</html>
