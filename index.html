@@ -362,6 +362,9 @@
           <div class="tw-next" id="twNext"></div>
         </div>
       </button>
+      <div style="text-align:right; margin:-4px 0 10px;">
+        <button class="small-btn" id="widgetSyncBtn">📲 위젯 업데이트</button>
+      </div>
       <div class="calendar-card">
         <div class="cal-header">
           <div class="cal-title" id="calTitle"></div>
@@ -1159,6 +1162,19 @@
       state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
       renderCalendarView();
     };
+    // 아이폰 위젯(Scriptable)으로 오늘부터 2주치 일정 보내기
+    function buildWidgetUrl() {
+      const today = toDateStr(new Date());
+      const until = addDays(today, 13);
+      const tasks = state.tasks
+        .filter(t => t.active && t.dueDate >= today && t.dueDate <= until)
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+        .slice(0, 150)
+        .map(t => ({ d: t.dueDate, s: t.startTime || '', t: Array.from(t.title).slice(0, 40).join(''), c: t.completed ? 1 : 0 }));
+      return 'scriptable:///run/TodoWidget?data=' + encodeURIComponent(JSON.stringify({ until, tasks }));
+    }
+    document.getElementById('widgetSyncBtn').onclick = () => { location.href = buildWidgetUrl(); };
+
     document.getElementById('todayWidget').onclick = () => document.getElementById('calTodayBtn').click();
     document.getElementById('calQuickAddBtn').onclick = () => openTaskModal(null, state.selectedDate);
 
