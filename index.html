@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <title>나의 할 일</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #eef4ff 0%, #f8f2ff 52%, #fff6fa 100%);
@@ -274,6 +275,68 @@
       font-size: 14px; font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-bottom: 8px;
     }
     .hidden { display: none !important; }
+
+    /* ===== 디자인 업그레이드 ===== */
+    :root { --card: rgba(255,255,255,.78); --line: rgba(130,136,175,.16); --shadow: 0 8px 24px rgba(95,106,155,.10), 0 1px 2px rgba(95,106,155,.08); }
+    :root[data-theme="dark"] { --card: rgba(44,46,66,.78); --line: rgba(180,186,224,.14); --shadow: 0 8px 24px rgba(0,0,0,.28); }
+    body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; letter-spacing: -.01em; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    button, input, select, textarea { font-family: inherit; }
+    button { transition: transform .12s, background-color .2s, box-shadow .2s; }
+    button:active { transform: scale(.93); }
+    button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .app { padding: 14px 16px 0; }
+    .top-bar { margin-bottom: 12px; }
+    .view-switch { padding: 4px; border-radius: 999px; }
+    .view-btn { border-radius: 999px; padding: 8px 0; }
+    .icon-btn { width: 38px; height: 38px; box-shadow: var(--shadow); }
+
+    .today-widget { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+      border: none; border-radius: 22px; padding: 14px 16px; margin-bottom: 12px; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      box-shadow: 0 10px 26px var(--primary-soft), 0 4px 10px rgba(95,106,155,.18); }
+    .today-widget:active { transform: scale(.98); }
+    .ring { --p: 0; flex: 0 0 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+      background: conic-gradient(#fff calc(var(--p) * 1%), rgba(255,255,255,.3) 0); }
+    .ring span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--primary); font-size: 13px; font-weight: 800; }
+    .tw-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; text-shadow: 0 1px 2px rgba(40,40,70,.25); }
+    .tw-date { font-size: 11px; font-weight: 700; opacity: .9; }
+    .tw-main { font-size: 17px; font-weight: 800; }
+    .tw-next { font-size: 12px; font-weight: 600; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .calendar-card { border-radius: 22px; padding: 12px; }
+    .cal-header { margin-bottom: 8px; }
+    .cal-title { font-size: 16px; padding-left: 4px; }
+    .cal-nav button { border: none; border-radius: 999px; padding: 5px 11px; }
+    .cal-grid { gap: 2px; }
+    .cal-day { height: 36px; border-radius: 12px; }
+    .cal-day.selected { background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; box-shadow: 0 4px 10px var(--primary-soft); }
+    .cal-selected-head { margin: 14px 4px 8px; }
+    .cal-selected-head h3 { font-size: 15px; }
+    .small-btn { border-radius: 999px; padding: 6px 12px; }
+
+    .task-list { gap: 8px; }
+    .task-card { border-radius: 18px; }
+    .task-card.compact { border-radius: 15px; padding: 11px 12px; gap: 10px; border-left: 4px solid var(--primary); }
+    .task-card.compact .task-title { font-size: 13.5px; }
+    .task-card.compact .check-btn { flex-basis: 22px; width: 22px; height: 22px; font-size: 12px; }
+    .check-btn { border-color: var(--primary); }
+    .check-btn.pop { animation: pop .45s ease-out; }
+    @keyframes pop { 0% { transform: scale(.5); } 55% { transform: scale(1.35); box-shadow: 0 0 0 8px var(--primary-soft); } 100% { transform: scale(1); box-shadow: 0 0 0 14px transparent; } }
+    .pending-section { margin-top: 14px; }
+    .pending-card { border-radius: 14px; padding: 8px 12px; border-width: 1.5px; }
+    .empty-box { border-radius: 16px; border-style: dashed; padding: 18px 12px; line-height: 1.5; }
+    .routine-info { border-radius: 18px; }
+    .fab { width: 58px; height: 58px; border-radius: 20px; bottom: calc(20px + env(safe-area-inset-bottom));
+      background: linear-gradient(135deg, var(--primary), var(--purple)); }
+    .modal-backdrop { backdrop-filter: blur(4px); }
+    .sheet { border-radius: 28px 28px 0 0; animation: up .25s ease-out; }
+    @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+    .field input, .field textarea, .field select { border-radius: 14px; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .btn-primary { border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--purple)); }
+    :root[data-theme="dark"] .view-btn.active { background: rgba(255,255,255,.14); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -291,6 +354,14 @@
 
     <!-- CALENDAR VIEW -->
     <div id="calendarView">
+      <button class="today-widget" id="todayWidget">
+        <div class="ring" id="twRing"><span id="twPct"></span></div>
+        <div class="tw-text">
+          <div class="tw-date" id="twDate"></div>
+          <div class="tw-main" id="twMain"></div>
+          <div class="tw-next" id="twNext"></div>
+        </div>
+      </button>
       <div class="calendar-card">
         <div class="cal-header">
           <div class="cal-title" id="calTitle"></div>
@@ -645,8 +716,28 @@
       `;
     }
 
+    function renderTodayWidget() {
+      const now = new Date();
+      const today = toDateStr(now);
+      const list = state.tasks.filter(t => t.active && t.dueDate === today);
+      const done = list.filter(t => t.completed).length;
+      const pct = list.length ? Math.round(done / list.length * 100) : 0;
+      const next = list.filter(t => !t.completed)
+        .sort((a, b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'))[0];
+      document.getElementById('twRing').style.setProperty('--p', pct);
+      document.getElementById('twPct').textContent = `${pct}%`;
+      document.getElementById('twDate').textContent =
+        `오늘 · ${now.getMonth() + 1}월 ${now.getDate()}일 (${WEEKDAYS[now.getDay()]})`;
+      document.getElementById('twMain').textContent =
+        !list.length ? '오늘 일정이 없어요' : !next ? '오늘 할 일 끝! 🎉' : `${list.length - done}개 남았어요`;
+      document.getElementById('twNext').textContent =
+        next ? `다음: ${next.startTime ? next.startTime + ' ' : ''}${next.title}`
+             : list.length ? '수고했어요' : '+ 버튼으로 추가해 보세요';
+    }
+
     function renderCalendarView() {
       applySeasonTheme();
+      renderTodayWidget();
       const { calYear, calMonth, selectedDate } = state;
       document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
 
@@ -923,6 +1014,7 @@
       const action = actionEl.dataset.action;
       if (action === 'toggle') {
         task.completed = !task.completed; saveTasks(); render();
+        if (task.completed) document.querySelector(`#calTaskList [data-id="${CSS.escape(task.id)}"] .check-btn`)?.classList.add('pop');
       } else if (action === 'deactivate') {
         task.active = false;
         task.completed = false;
@@ -1067,6 +1159,7 @@
       state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
       renderCalendarView();
     };
+    document.getElementById('todayWidget').onclick = () => document.getElementById('calTodayBtn').click();
     document.getElementById('calQuickAddBtn').onclick = () => openTaskModal(null, state.selectedDate);
 
     document.getElementById('fabBtn').onclick = () => {
